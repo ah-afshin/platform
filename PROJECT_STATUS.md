@@ -6,8 +6,8 @@
 | Observation | 2026-12-21, Windows x64, `D:\aha-temp\platform`, branch `main`, baseline `64b099d`. Working tree was clean before this documentation change |
 | Software | Design documents and agent workflows only. Application code, database, Dockerfile, executable CI, and deployments are planned |
 | Current decisions | [Decision log](docs/decisions.md) |
-| Current work | WSL installed for workstation preparation. Docker installer and PostgreSQL image access are blocked on the observed network |
-| Next application task | [PLT-001](docs/tasks/PLT-001.md), planned and awaiting explicit implementation authorization |
+| Current work | Workstation ready for local PLT-001. Containerized PostgreSQL preflight passed with a locally built image |
+| Next application task | [PLT-001](docs/tasks/PLT-001.md), planned. First deliver the local web, API, and DB path, then run equivalent CI checks |
 | Workstation evidence | [Environment audit](docs/development-environment.md), [toolchain](docs/toolchain.md), [agent setup](docs/agent-setup.md), and [MCP verification](docs/mcp-servers.md) |
 
 The two historical source attachments are referenced in [sources](docs/sources.md), and were absent from the baseline clone. An early cloud prototype was separate from this repository. Its test results and implicit decisions are excluded from the project baseline. Import requires a specific owner request and independent review.
@@ -31,7 +31,11 @@ On 2026-12-21, from the Windows checkout on `main` at `1af18c8`, the owner reque
 
 ## Restart point
 
-After the owner-authorized Windows restart, verify WSL2 and Ubuntu registration, then continue with the [workstation installation record](docs/development-environment.md#docker-and-postgresql-installation-attempt). Review the [PLT-001 kickoff findings](docs/pre-implementation-review.md#resolve-when-starting-plt-001), record the selected environment and applicable decisions, and obtain explicit implementation authorization. Provider selection, media server capacity, and domain selection are not prerequisites for that task. Workstation-specific files and tools stay outside the Git record, with their reproducible setup in the guides.
+On 2026-12-21 at baseline `10b380c`, Windows restarted with owner authorization at 04:45:37 local time. Ubuntu 24.04.5 LTS was installed under WSL2. Docker Engine 29.1.3 and Compose 2.40.3 ran a disposable container from a locally assembled image. The official PostgreSQL image pull failed. Ubuntu's native PostgreSQL 16.16 fallback accepted local connections and returned `1` to `SELECT 1`. The [workstation installation record](docs/development-environment.md#post-restart-continuation) contains the detailed evidence and remaining registry blocker. PLT-001 remains planned at the owner's direction. Workstation-specific files and tools stay outside Git.
+
+## Readiness checkpoint
+
+On 2026-12-21 at baseline `10b380c` on `main`, [workstation preflight](docs/development-environment.md#plt-001-workstation-preflight) passed for a PostgreSQL container built from signed and checksum-verified Ubuntu Base and Ubuntu APT packages. Compose passed SQL, interruption, recovery, and named-volume preservation. PyPI and npm package artifact endpoints responded successfully from WSL. The public registry layer download still failed. The local preflight does not set project versions or satisfy product acceptance. No application scaffold, test suite, or CI workflow exists yet.
 
 ## Update contract
 
