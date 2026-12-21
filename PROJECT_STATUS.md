@@ -6,7 +6,7 @@
 | Observation | 2026-12-21, Windows x64, `D:\aha-temp\platform`, branch `main`, baseline `64b099d`. Working tree was clean before this documentation change |
 | Software | Design documents and agent workflows only. Application code, database, Dockerfile, executable CI, and deployments are planned |
 | Current decisions | [Decision log](docs/decisions.md) |
-| Current work | Design package and local tooling preparation completed. Pre-implementation findings and follow-ups recorded for owner review |
+| Current work | WSL installed for workstation preparation. Docker installer and PostgreSQL image access are blocked on the observed network |
 | Next application task | [PLT-001](docs/tasks/PLT-001.md), planned and awaiting explicit implementation authorization |
 | Workstation evidence | [Environment audit](docs/development-environment.md), [toolchain](docs/toolchain.md), [agent setup](docs/agent-setup.md), and [MCP verification](docs/mcp-servers.md) |
 
@@ -25,9 +25,13 @@ The two historical source attachments are referenced in [sources](docs/sources.m
 
 On 2026-12-21, a documentation self-review on `main` at `ffa4d43` recorded findings in the [pre-implementation review](docs/pre-implementation-review.md) and linked it from the reference map. Docker and the standalone Compose command were still absent from the current PowerShell command lookup. The task, acceptance criteria, and business contracts remain as written pending owner decisions. No application checks were run.
 
+## Workstation installation checkpoint
+
+On 2026-12-21, from the Windows checkout on `main` at `1af18c8`, the owner requested Docker and PostgreSQL preparation and approved activation of WSL2. The WSL installer returned exit code 0, and WSL 3.0.5.0 with kernel 6.18.58.1-1 was verified. WSL defaults to version 2, but the follow-up Ubuntu install reported that the changes require a restart. No Linux distribution was registered at the last check. The official Docker Desktop and Docker Engine download endpoints and Docker Hub registry returned HTTP 403. The Microsoft Store lookup required source agreements. PostgreSQL is planned as an official development container, with the exact project version to be pinned in PLT-001. See the [installation record](docs/development-environment.md#docker-and-postgresql-installation-attempt) for the network evidence and remaining engine and SQL checks.
+
 ## Restart point
 
-Review the [PLT-001 kickoff findings](docs/pre-implementation-review.md#resolve-when-starting-plt-001), record the approved environment and applicable decisions, and obtain explicit implementation authorization. Provider selection, media server capacity, and domain selection are not prerequisites for that task. Use the [tooling roadmap](docs/tooling-roadmap.md) for further workstation steps. Workstation-specific files and tools stay outside the Git record, with their reproducible setup in the guides.
+After the owner-authorized Windows restart, verify WSL2 and Ubuntu registration, then continue with the [workstation installation record](docs/development-environment.md#docker-and-postgresql-installation-attempt). Review the [PLT-001 kickoff findings](docs/pre-implementation-review.md#resolve-when-starting-plt-001), record the selected environment and applicable decisions, and obtain explicit implementation authorization. Provider selection, media server capacity, and domain selection are not prerequisites for that task. Workstation-specific files and tools stay outside the Git record, with their reproducible setup in the guides.
 
 ## Update contract
 
