@@ -17,5 +17,6 @@
 | How do clients discover skills and MCP tools? | [Agent setup](agent-setup.md) and [MCP servers](mcp-servers.md) |
 | How do we troubleshoot or work offline? | [Troubleshooting](troubleshooting.md) and [offline development](offline-development.md) |
 | Which tooling steps remain? | [Tooling roadmap](tooling-roadmap.md) |
+| What should we resolve before implementation? | [Pre-implementation review](pre-implementation-review.md) |
 
 Copy the [task](templates/task.md), [decision](templates/adr.md), [handoff](templates/handoff.md), [incident](templates/incident.md), and [change review](../.github/pull_request_template.md) templates as needed. Keep standing instructions in their source documents.
