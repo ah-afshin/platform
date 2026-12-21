@@ -1,10 +1,14 @@
 # Platform | Engineering Handbook 1.0
 
-A Persian-language platform for selling and hosting live classes, starting with Embedded Linux. This release contains documentation and workflows only. Running the application, installing application dependencies, and connecting to a server are outside this phase.
+A Persian-language platform for selling and hosting live classes, starting with Embedded Linux. The first implementation provides a local Persian service-status page backed by a Django API and PostgreSQL.
 
 ## Start on Windows
 
-If starting from the original ZIP, extract it into the root of an empty clone. Place `AGENTS.md` alongside the hidden `.git` directory and retain the clone's existing `.git` directory. From that directory in PowerShell, run `git rev-parse --show-toplevel` and `git status --short --untracked-files=all` to verify the root and local changes. Review the files before each commit. The documents require no special software to read.
+Open a PowerShell terminal in the Git checkout and run `git rev-parse --show-toplevel` and `git status --short --untracked-files=all` to verify the root and local changes. Use [the workstation guide](docs/development-environment.md) for the WSL2 and Docker prerequisites.
+
+## Run and verify the local stack
+
+The [local development guide](docs/local-development.md) covers the Persian status page, API, PostgreSQL, and real outage and recovery checks from Linux, WSL, and PowerShell.
 
 ## Reading order
 
