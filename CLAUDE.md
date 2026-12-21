@@ -1,0 +1,1 @@
+Read repository-root AGENTS.md, then PROJECT_STATUS.md and the relevant task. Follow the scope of the current owner request. Use docs/README.md and skills/README.md for targeted context. If these files are unavailable, report the gap. A plan alone does not authorize implementation.
