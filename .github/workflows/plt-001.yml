@@ -1,0 +1,41 @@
+name: PLT-001 local stack
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PROJECT: plt001-ci
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Prepare local test environment
+        run: |
+          {
+            printf 'DJANGO_SECRET_KEY=%s\n' "$(openssl rand -hex 32)"
+            printf 'POSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 24)"
+          } > .env
+          sh infrastructure/import-ubuntu-base.sh
+      - name: Build and verify
+        run: |
+          docker compose -p "$PROJECT" --profile smoke build
+          docker compose -p "$PROJECT" up -d --wait --wait-timeout 90 db
+          docker compose -p "$PROJECT" run --rm --no-deps api uv run --no-sync python manage.py migrate --noinput
+          sh infrastructure/check.sh "$PROJECT"
+          docker compose -p "$PROJECT" up -d --wait --wait-timeout 90 db api web
+          sh infrastructure/smoke.sh "$PROJECT"
+      - name: Remove disposable CI project
+        if: always()
+        run: |
+          if [ -f .env ]; then
+            docker compose -p "$PROJECT" down --volumes
+          fi
