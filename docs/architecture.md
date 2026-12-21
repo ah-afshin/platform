@@ -1,4 +1,4 @@
-# معماری هدف و مسیر وابستگی
+# Target Architecture and Dependency Flow
 
 ~~~mermaid
 flowchart TD
@@ -21,9 +21,9 @@ flowchart TD
  J --> N[Domestic notifications]
 ~~~
 
-وب و API یک origin عمومی دارند. مسیرهای /api/v1/، /auth/ و پنل داخلی به Django و صفحات به Next.js می‌رسند. هویت و رسانه دامنه‌های جدا دارند. مرورگر رسانه را از مسیر عمومی وب عبور نمی‌دهد. کلیدهای BBB و PSP فقط در سمت سرور در دسترس adapter مربوط‌اند. دادهٔ خصوصی SSR کش عمومی نمی‌شود.
+The web app and API share a public origin. Route `/api/v1/`, `/auth/`, and the internal admin panel to Django, and route pages to Next.js. Identity and media use separate domains. The browser connects to media directly, bypassing the public web application. BBB and PSP keys are available only to their respective server-side adapters. Keep private SSR data out of public caches.
 
-## شکل مخزن در آینده
+## Future repository layout
 
 ~~~text
 apps/web/                 public, student, teaching, staff UI
@@ -40,24 +40,24 @@ skills/                   portable workflows
 .github/workflows/        CI and later delivery
 ~~~
 
-این درخت هدف است. پوشه‌های خالی و سرویس‌های بدون مصرف ساخته نشوند. worker از همان image و منطق هسته با فرمان جدا اجرا می‌شود. دیتابیس Keycloak با کاربر و پایگاه مستقل می‌تواند در آغاز روی همان سرور PostgreSQL باشد. هیچ query یا FK به جدول‌های خصوصی Keycloak وجود ندارد.
+Create directories and services as they become necessary. The worker uses the same image and core logic with a separate command. Keycloak may initially share the PostgreSQL server with a separate database and database user. Queries and foreign keys into private Keycloak tables are prohibited.
 
-## مرز ماژول‌ها
+## Module boundaries
 
-| مالک | داده و عملیات انحصاری | مصرف‌کننده |
+| Owner | Exclusively owned data and operations | Consumers |
 |---|---|---|
-| accounts | Account، هویت بیرونی، پروفایل، وضعیت مدرس | همه از طریق شناسه و policy |
-| catalog | Course، Offering، TeachingAssignment، ظرفیت و انتشار | کاتالوگ عمومی، ثبت‌نام، جلسات |
-| enrollments | Hold، Enrollment، حق دسترسی و سیاست ظرفیت | خرید و درخواست ورود |
-| billing | Order، PaymentAttempt، Refund، دفتر مالی و تطبیق | پنل فروش و گزارش مدرس |
-| classrooms | Session، شناسهٔ اتاق و صدور درخواست ورود | دانشجو و مدرس |
-| notifications | ترجیحات و نتیجهٔ تحویل | مصرف رویدادها |
-| audit | ثبت تغییرات حساس و شواهد پشتیبانی | دسترسی محدود مدیر مجاز |
+| accounts | Account, external identity, profile, instructor status | All modules through IDs and policy |
+| catalog | Course, Offering, TeachingAssignment, capacity, publishing | Public catalog, enrollments, sessions |
+| enrollments | Hold, Enrollment, access entitlements, capacity policy | Purchases and join requests |
+| billing | Order, PaymentAttempt, Refund, ledger, reconciliation | Sales panel and instructor reports |
+| classrooms | Session, room ID, issuing join requests | Students and instructors |
+| notifications | Preferences and delivery outcomes | Event consumers |
+| audit | Records of sensitive changes and evidence for support | Restricted to authorized administrators |
 
-در هر ماژول models برای قیود، services برای فرمان، selectors برای خواندن، policies برای مجوز، api برای validation و انتقال HTTP و tests برای رفتار. view، serializer، admin و job همگی از همان سرویس استفاده کنند. وابستگی به API عمومی ماژول، بدون دست‌کاری مستقیم مدل ماژول دیگر. FK داخل هسته با سیاست حذف صریح مجاز است. orchestration خرید در لایهٔ کاربرد، ترتیب قفل‌ها ثابت و بدون import چرخشی. در PR مرزها با تست import بررسی شوند.
+Within each module, use models for constraints, services for commands, selectors for reads, policies for authorization, api for validation and HTTP transport, and tests for behavior. Views, serializers, admin, and jobs use the same services. Depend on a module's public API and leave direct writes to its models to that module. Foreign keys within the core are allowed with an explicit deletion policy. Orchestrate purchases in the application layer, keep lock ordering consistent, and avoid circular imports. Check boundaries with import tests during PR review.
 
-تماس شبکه‌ای خارج از تراکنش طولانی انجام شود. تغییر وضعیت و outbox در یک تراکنش، ارسال پس از commit، مصرف idempotent با event_id یکتا، retry محدود و صف بررسی خطا. از پیام‌رسان برای تضمین ظرفیت استفاده نکنید. ابتدا پردازش هم‌زمان برای نیازهای ساده کافی است.
+Keep network calls outside long-running transactions. Persist state changes and the outbox in one transaction, dispatch after commit, consume idempotently with a unique event_id, bound retries, and keep a queue for reviewing failures. Enforce capacity independently of the message broker. Synchronous processing suffices for simple needs at first.
 
-## رشد
+## Scaling
 
-پیش از جداسازی سرویس، query، index، مصرف حافظه، صف، p95 و هزینهٔ شبکه را اندازه بگیرید. ابتدا فایل و state محلی را از replica خارج کنید، اتصال دیتابیس را محدود کنید، سپس worker و web را مستقل زیاد کنید. برای استخراج یک ماژول، مالک داده، سازگاری API، مهاجرت تدریجی، مشاهده‌پذیری، تست قرارداد و راه برگشت باید روشن باشند.
+Before splitting services, measure queries, indexes, memory, queues, p95 latency, and network cost. Move files and local state out of replicas first, cap database connections, then scale web and workers independently. Before extracting a module, specify data ownership, API compatibility, phased migration, observability, contract tests, and rollback.

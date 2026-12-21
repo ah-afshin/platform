@@ -1,16 +1,16 @@
-# انتقال تجربه و سازگاری ابزارها
+# Prior Work and Client Compatibility
 
-دو فایل ارسالی مالک به‌عنوان تجربهٔ پروژه‌های دیگر بررسی شدند. قواعد این مخزن در AGENTS.md و اسناد پیوندشده نگهداری می‌شوند. ادعاهای زمانی یا قابلیت نسخهٔ ابزارها در پیوست‌ها نیازمند راستی‌آزمایی در زمان استفاده‌اند.
+The initial design records that two owner-supplied documents from other projects were reviewed. Repository rules live in AGENTS.md and the linked documents. Verify time-sensitive claims or tool capabilities when using those sources. The two source attachments are referenced by filename below and are not present in the checked-out baseline.
 
-| منبع | اقتباس | تعدیل |
+| Source | Adopted practice | Adaptation |
 |---|---|---|
-| AI-ASSISTED-DEVELOPMENT-BEST-PRACTICES.md | خواندن تدریجی زمینه، یک عامل پیش‌فرض، وظیفهٔ قابل سنجش، sandbox، بررسی مستقل و ارزیابی نتیجه | خودکارسازی و عامل‌های موازی پس از مشاهدهٔ نیاز و با اختیار مناسب |
-| AI-PROJECT-BLUEPRINT.md | نقطهٔ ورود مشترک، ADR، شناسنامهٔ مهارت، بررسی drift، migration، کنترل دسترسی و تفکیک mock | دامنه، دستورات اجرایی، اختیارات، زیرساخت و قواعد پروژهٔ Serka منتقل نشده‌اند |
+| AI-ASSISTED-DEVELOPMENT-BEST-PRACTICES.md | Load context incrementally, default to one agent, define measurable tasks, use a sandbox, and review independently and evaluate outcomes | Add automation and parallel agents when justified and authorized |
+| AI-PROJECT-BLUEPRINT.md | Shared entry point, ADRs, skill metadata, drift checks, migrations, access control, and separation of mocks | Serka's domain, runtime commands, authorization, infrastructure, and project-specific rules stay with Serka |
 
-## اتصال کلاینت‌ها
+## Client integration
 
-- Codex در صورت پشتیبانی از AGENTS.md از همان فایل استفاده کند. Claude Code، Gemini و Copilot ورودی کوتاه دارند. در Cursor یا هر کلاینت دیگر فایل ریشه و وضعیت را صریحاً به context اضافه کنید. نام فایل اثبات کشف خودکار نیست. آزمون E08 را در کلاینت مورد استفاده تکرار کنید.
-- پوشهٔ skills مرجع قابل حمل است. اگر کلاینت مسیر خاصی لازم دارد، پس از بررسی مستندات نسخه، adapter کوچک یا کپی تولیدی با کنترل یکسان بودن بسازید. این بسته چیزی را در تنظیمات سراسری کاربر نصب نمی‌کند.
-- جست‌وجوی متن و نماد از روی Git مسیر اصلی است. Graphify یا index مشابه فعلاً لازم نیست. هنگام افزودن، نسخه، commit مبنا، زمان بازسازی، مسیر خروجی محلی، محرمانگی و راه جست‌وجوی بدون ابزار ثبت شوند.
-- MCP و hooks در این نسخه فعال نیستند. پیش از پذیرش، نیاز، منبع، نسخه و digest، scope خواندن یا نوشتن، انتقال داده، هزینه، مسیر جایگزین، OS، shell، timeout، رفتار شکست و حذف را ثبت کنید. چک ضروری باید مستقل از hook در CI هم اجرا شود.
-- نسخهٔ مهارت‌های داخلی با Git همان مخزن نگهداری می‌شود. وابستگی شخص ثالث در صورت ورود نیاز به منبع، مجوز، revision قفل‌شده، بررسی کد، تاریخ بازنگری و تطبیق catalog با محتوای واقعی دارد. با تغییر قرارداد، هم‌زمان مثال‌های مهارت و ورودی کلاینت‌ها را کنترل کنید.
+- Codex uses AGENTS.md when supported. Claude Code, Gemini, and Copilot have short entry files. For Cursor and other clients, explicitly add the root guide and status to context. Verify discovery by repeating E08 in the client being used.
+- The skills directory is the portable reference. If a client requires a specific path, check its versioned documentation and use a thin adapter or a generated copy with an equivalence check. The initial design package installs nothing in global user settings. Workstation-specific setup is documented in [agent setup](agent-setup.md).
+- Searching tracked text and symbols is the default. Graphify or a similar index is currently unnecessary. When adding one, record its version, source commit, rebuild time, local output path, privacy constraints, and tool-free fallback.
+- The initial design package enables no MCP servers or hooks. Before adoption, record need, source, version and digest, read/write scope, data transfer, cost, fallback, OS, shell, timeout, failure behavior, and removal. Essential checks must also run in CI independently of hooks. See the [MCP inventory](mcp-servers.md) for the workstation audit.
+- Internal skill versions are tracked in Git. For third-party dependencies, record the source, license, pinned revision, code review, next review date, and consistency of the catalog with installed content. When a contract changes, check the skill examples and client entry points as part of the change.

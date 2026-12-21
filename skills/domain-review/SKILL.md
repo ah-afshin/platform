@@ -2,7 +2,7 @@
 name: domain-review
 description: Use for identity, payments, enrollments, classrooms or migrations.
 ---
-# بازبینی داده و دسترسی
+# Data and Access Review
 
 Read [root instructions](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md). Select relevant references from [the map](../../docs/README.md).
 

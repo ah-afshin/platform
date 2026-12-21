@@ -1,10 +1,10 @@
-# رخداد INC-NNN
+# Incident INC-NNN
 
-زمان UTC و تهران، دامنهٔ اثر و شدت، مسئول و راه ارتباط داخلی
+UTC and Tehran times, scope and severity, owner, and internal contact channel.
 
-- نشانهٔ آغاز و نسخهٔ درگیر
-- خط زمانی، شاهد پالایش‌شده، فرضیه‌ها و موارد نامعلوم
-- مهار مجاز، تصمیم برگشت و مسئول تأیید
-- زمان بازیابی، بازهٔ احتمالی از دست رفتن داده و تطبیق مالی
-- کنترل پس از بازیابی و زمان پایان
-- علت تأییدشده، اقدام پیشگیرانه، شناسهٔ کار و مسئول
+- First symptom and affected version
+- Timeline, sanitized evidence, hypotheses, and unknowns
+- Authorized containment, rollback decision, and approver
+- Recovery time, potential data loss window, and financial reconciliation
+- Post-recovery checks and closure time
+- Confirmed cause, preventive action, task ID, and owner

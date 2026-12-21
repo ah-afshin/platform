@@ -2,7 +2,7 @@
 name: feature-delivery
 description: Use only for an authorized bounded implementation task.
 ---
-# پیاده‌سازی مجاز
+# Authorized Feature Delivery
 
 Read [root instructions](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md). Select relevant references from [the map](../../docs/README.md).
 

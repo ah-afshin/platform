@@ -1,12 +1,15 @@
-# ADR-NNN · تصمیم
+# ADR-NNN · Decision
 
-تاریخ واقعی، وضعیت proposed/accepted/superseded، اختیار تصمیم، جایگزین یا جایگزین‌شده توسط
+Actual date, status (proposed/accepted/superseded), decision authority, and supersedes or superseded by.
 
-## مسئله و قیود
-نیاز محصول، بار، هزینه، محدودیت شبکه، شواهد و درجهٔ اطمینان
+## Problem and constraints
 
-## گزینه‌ها و نتیجه
-حداقل دو گزینه با معیار مشترک، انتخاب و دلیل، هزینهٔ پذیرفته‌شده
+Product need, load, cost, network limitations, evidence, and confidence.
 
-## عملیات
-اثر بر امنیت، داده، API، تست و بازیابی، مسیر مهاجرت و برگشت، محرک بازبینی و اسناد مرتبط
+## Options and outcome
+
+At least two options assessed against common criteria, the choice and its rationale, and the accepted cost.
+
+## Operations
+
+Effects on security, data, API, testing, and recovery, plus the migration and rollback paths, review trigger, and related documents.

@@ -1,8 +1,8 @@
-# تحویل PLT-NNN
+# Handoff PLT-NNN
 
-- زمان، شاخه، مبنای مشاهده‌شده و وضعیت working tree
-- نتیجهٔ مطلوب، بخش انجام‌شده و تغییرات ذخیره‌نشده یا commit نشده
-- فایل‌های مهم و تصمیم تازه
-- روش یا فرمان | محیط | نتیجه | شاهد پاک‌سازی‌شده
-- موارد اجرا‌نشده و دلیل، ریسک، مانع یا اختیار لازم
-- اولین گام قابل اجرای نشست بعد و معیار پایان
+- Time, branch, observed baseline, and working tree state
+- Desired outcome, completed work, and unsaved or uncommitted changes
+- Important files and new decisions
+- Method or command | Environment | Result | Sanitized evidence
+- Skipped checks and reasons, risk, blocker, or required authorization
+- First executable step and completion criterion for the next session

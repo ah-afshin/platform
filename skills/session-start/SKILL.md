@@ -2,7 +2,7 @@
 name: session-start
 description: Use for a new session or context reset before proposing edits.
 ---
-# شروع نشست
+# Session Start
 
 Read [root instructions](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md). Select relevant references from [the map](../../docs/README.md).
 

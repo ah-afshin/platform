@@ -1,26 +1,21 @@
-# گردش کار مدل‌مستقل
+# Model-Independent Workflow
 
-## چرخهٔ تغییر
+## Change cycle
 
-۱. از درخواست مالک، خروجی قابل مشاهده و موارد خارج از محدوده را استخراج کنید. برای کار چندمرحله‌ای [برگهٔ کار](templates/task.md) را در docs/tasks/ بسازید. شناسهٔ PLT-NNN و معیار پذیرش را ثابت نگه دارید. برای اصلاح کوچک، خلاصهٔ قابل بررسی کافی است.
+1. Extract the observable result and exclusions from the owner's request. For multi-step work, create a [task sheet](templates/task.md) in `docs/tasks/`. Keep its PLT-NNN identifier and acceptance criteria stable. A verifiable summary suffices for small fixes.
+2. Inspect Git state, local files, contracts, and the actual data path from the UI through authorization, transactions, and external effects. Record hypotheses with paths, evidence, and genuinely blocking questions. Identify tools from the manifest and help for the installed version.
+3. Assign one agent to the change. For fixes, reproduce, establish a failing test, and apply the smallest fix. For new features, deliver one complete path with its failure boundary. Keep unrelated work in the backlog. Statuses are planned, ready, active, blocked, review, and done. For blocked items, identify the precise dependency and any independent work remaining.
+4. Review the Git diff, including new files, settings, dependencies, migrations, API, and documentation. Run focused tests followed by the suite appropriate to the risk. Identify pre-existing failures with baseline evidence and report limitations. Passing claims require valid checks.
+5. For independent review, start with the acceptance criteria and diff. Report each finding with severity, path, impact, reproduction, and suggested fix. Label a repeat review by the same model as self-review. Before release, high-risk changes require owner review or an authorized independent reviewer.
+6. Update the task sheet, status, decisions, and affected contracts. At an interim stop, record the restart instruction and last reliable result. Summarize evidence and omit chain of thought, long transcripts, and sensitive information.
 
-۲. وضعیت Git، فایل‌های محلی، قرارداد و مسیر واقعی داده از UI تا مجوز، تراکنش و اثر خارجی را بررسی کنید. فرضیه با مسیر و شاهد، همراه با سؤال‌های واقعاً مسدودکننده ثبت شود. ابزار را از روی manifest و help همان نسخه بشناسید.
+## Git and coordination
 
-۳. یک عامل مسئول تغییر است. برای رفع خطا ابتدا بازتولید، سپس تست شکست و کوچک‌ترین اصلاح. برای قابلیت تازه یک مسیر کامل به‌همراه مرز شکست. کار غیرمرتبط را در backlog بگذارید. وضعیت‌ها planned، ready، active، blocked، review و done هستند. blocked باید وابستگی دقیق و کار مستقل باقی‌مانده داشته باشد.
+- Keep main releasable. Use short branches such as `feat/PLT-003-login` or `docs/PLT-001-setup` and Conventional Commits such as `docs(agents): clarify handoff`. Keep each PR to one reversible change. Once enabled, require branch protection and checks, with squash as the default. Service purchases and publication to a remote require corresponding authorization.
+- Git holds the internal task record. GitHub Issues are an optional view with the same ID and a link. During an outage, keep work local and review inconsistencies once access returns. When status differs, inspect Git and CI evidence and correct the record.
+- When parallel work is authorized, each agent has its own worktree, branch, write scope, Compose project name, port, DB, and file path. Only the integrator merges shared files, schema, migration numbers, lockfiles, and central status. Retest the combined result.
+- Give lower-capacity models the map, status, and one task first. Specialize an agent only for recurring needs. For a new decision, write a short ADR with real alternatives and costs. Preserve the authoritative record in Git independently of memory tools and external model services.
 
-۴. تفاوت Git شامل فایل‌های جدید، تنظیمات، وابستگی‌ها، migration، API و مستندات را بررسی کنید. تست متمرکز، سپس مجموعهٔ متناسب با ریسک. خطای قبلی را با شاهد مبنا جدا و محدودیت را گزارش کنید. گزارش سبز بدون آزمون معتبر پذیرفته نیست.
+## Process evaluation
 
-۵. مرور مستقل ابتدا معیار پذیرش و diff را بخواند. هر یافته با شدت، مسیر، اثر، راه بازتولید و اصلاح پیشنهادی. اگر فقط همان مدل در دسترس است بازبینی مجدد را self-review بنامید. تغییر پرریسک به مرور مالک یا بازبین مستقل مجاز پیش از انتشار نیاز دارد.
-
-۶. برگهٔ کار، وضعیت، تصمیم‌ها و قرارداد تغییرکرده را به‌روز کنید. در توقف میانی، دستور ادامه و آخرین نتیجهٔ قابل اتکا را بنویسید. summary شامل شواهد است، بدون زنجیرهٔ فکر، transcript طولانی و اطلاعات حساس.
-
-## Git و هماهنگی
-
-- main قابل انتشار، شاخهٔ کوتاه مانند feat/PLT-003-login یا docs/PLT-001-setup، Conventional Commits مانند `docs(agents): clarify handoff`. یک تغییر قابل بازگشت در هر PR. پس از فعال‌سازی، branch protection و checks اجباری، squash پیش‌فرض. خرید سرویس و انتشار تغییر به remote به مجوز مربوط نیاز دارد.
-- مرجع داخلی تسک در Git باقی می‌ماند. GitHub Issues نمای اختیاری با شناسه و پیوند است. در قطع ارتباط تغییر محلی را نگه دارید و هنگام بازگشت ناسازگاری‌ها را مرور کنید. برای اختلاف وضعیت، شواهد Git و CI را بررسی و رکورد را اصلاح کنید.
-- در صورت مجوز موازی‌سازی، هر عامل یک worktree، شاخه، محدودهٔ نوشتن، نام Compose project، پورت، DB و مسیر فایل مستقل دارد. فقط هماهنگ‌کننده فایل‌های مشترک، schema، شمارهٔ migration، lockfile و وضعیت مرکزی را ادغام کند. نتیجهٔ ترکیبی دوباره آزموده شود.
-- مدل کم‌ظرفیت ابتدا نقشه، وضعیت و یک تسک را بگیرد. تخصصی‌تر کردن عامل فقط برای نیاز تکرارشونده. برای تصمیم جدید، ADR کوتاه با گزینه‌های واقعی و هزینه بنویسید. هیچ ابزار حافظه یا سرویس مدل خارجی تنها مرجع پروژه نیست.
-
-## ارزیابی فرایند
-
-پس از هر چند تغییر، زمان تا پذیرش، بازگشت PR، خطای پس از انتشار، هزینه و آزمون ناپایدار را مقایسه کنید. خطای تکراری را به تست یا rule خودکار تبدیل کنید. راهنمای پرحجم یا skill بدون استفاده را کوچک کنید. بازخورد agent را با شاهد بپذیرید.
+Every few changes, compare time to acceptance, PR rework, post-release defects, cost, and flaky tests. Convert recurring errors into automated tests or rules. Trim lengthy guides and unused skills. Accept agent feedback when supported by evidence.

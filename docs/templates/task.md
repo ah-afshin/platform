@@ -1,9 +1,9 @@
-# PLT-NNN · عنوان و نتیجه
+# PLT-NNN · Title and Outcome
 
-- وضعیت، مسئول، مبنا و وابستگی‌ها
-- درخواست مالک و حدود اختیار
-- خروجی قابل مشاهده و موارد خارج از کار
-- مسیرهای مجاز، قرارداد مرجع و ریسک داده یا اثر خارجی
-- معیارهای پذیرش با Given / When / Then و یک حالت منفی
-- گام‌های کوچک، روش آزمون، راه برگشت و موارد توقف
-- شواهد واقعی، محدودیت‌ها، بازبین و قدم بعدی
+- Status, owner, baseline, and dependencies
+- Owner request and authorization scope
+- Observable outcome and exclusions
+- Allowed paths, governing contract, and data or external-effect risks
+- Given / When / Then acceptance criteria and one negative case
+- Small steps, test method, rollback, and stop conditions
+- Actual evidence, limitations, reviewer, and next step

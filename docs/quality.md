@@ -1,26 +1,26 @@
-# قرارداد کیفیت و پذیرش
+# Quality and Acceptance Contract
 
-آمادهٔ شروع یعنی خروجی قابل مشاهده، وابستگی، محدوده، سطح ریسک و آزمون پذیرش مشخص است. کامل یعنی معیارها با شاهد پاس شده، diff بازبینی شده، مستندات و وضعیت منطبق‌اند و محدودیت مهم پنهان نمانده. «ادغام‌شده»، «منتشرشده» و «تأیید تولید» سه ادعای جدا هستند.
+Ready means observable outcomes, dependencies, scope, risk, and acceptance tests are specified. Done means evidence supports the criteria, the diff has been reviewed, documentation and status agree, and material limitations are visible. Merged, released, and verified in production are separate claims.
 
-| سطح | آزمون لازم | شاهد |
+| Level | Required checks | Evidence |
 |---|---|---|
-| سند | مسیرهای نسبی، فایل‌های ورودی عامل، سازگاری وضعیت با کار، نمونهٔ شروع مدل تازه | فهرست موارد بررسی و نتیجه |
-| واحد | سیاست دسترسی، پول، زمان، state machine، formatter | pytest یا Vitest |
-| یکپارچه | PostgreSQL واقعی با اتصال مستقل در رقابت، OIDC آزمایشی، job و retry | رکورد نهایی DB و تعداد اثر جانبی |
-| قرارداد | OpenAPI، client تولیدی، دادهٔ نمونهٔ پاک‌سازی‌شدهٔ PSP و BBB | diff و آزمون ناسازگاری |
-| رابط | RTL، صفحه‌کلید، دسترس‌پذیری، خطا و انتظار | Testing Library و Playwright |
-| سیستم | Compose تمیز، migrate، ورود تا کلاس با fake، استقرار staging با sandbox | گزارش و trace پالایش‌شده |
-| عملیات | فشار API، تست واقعی رسانه، قطع وابستگی، rollback و restore | گزارش ظرفیت و زمان واقعی |
+| Documentation | Relative links, agent entry files, status-to-task consistency, example fresh-model start | Checklist and result |
+| Unit | Access policy, money, time, state machines, formatting | pytest or Vitest |
+| Integration | Real PostgreSQL with independent connections under contention, test OIDC, jobs and retries | Final DB records and side-effect count |
+| Contract | OpenAPI, generated client, sanitized PSP and BBB sample data | Diff and compatibility test |
+| UI | RTL, keyboard, accessibility, error and waiting states | Testing Library and Playwright |
+| System | Clean Compose environment, migrate, sign-in through classroom with fakes, staging with sandboxes | Report and sanitized trace |
+| Operations | API load, real media, dependency outages, rollback, restore | Capacity and measured timing report |
 
-## سناریوهای اجباری پیش از عرضه
+## Mandatory pre-launch scenarios
 
-- E01 دو حساب برای آخرین صندلی هم‌زمان اقدام می‌کنند. فقط یک رزرو معتبر ایجاد و موجودی منفی نمی‌شود.
-- E02 callback تکراری، پاسخ گمشده، mismatch ریال و تومان و پرداخت دیرهنگام. هیچ دسترسی بدون تأیید ایجاد نشود. تکرار رویداد یک اثر مالی داشته باشد.
-- E03 مدرس دورهٔ دیگر و دانشجوی بدون خرید اجازهٔ دیدن فهرست یا ورود ندارند. کاربر هم‌زمان مدرس A و دانشجوی B فقط نقش درست همان جلسه را می‌گیرد.
-- E04 ساخت حساب، بازیابی، خرید، مشاهدهٔ رسید، ورود در بازهٔ مجاز و خروج روی موبایل و دسکتاپ. انقضای نشست وسط خرید مسیر پیگیری دارد.
-- E05 قطع BBB، بانک، پیامک و worker جداگانه. اختلال یک سرویس نباید داده را خراب کند. پس از بازگشت تطبیق و ارسال مجدد کنترل شود.
-- E06 استرداد، لغو کلاس، کاهش ظرفیت و گزارش تسویه. جمع گزارش با اسناد مالی بخواند و دسترسی لغوشده دوباره صادر نشود.
-- E07 نسخهٔ قبلی با schema جدید سازگار یا مسیر roll-forward تأییدشده باشد. بازیابی مجزا با اینترنت جهانی قطع، سپس کنترل حق و مبلغ با دادهٔ آزمون.
-- E08 آزمون عامل تازه بدون تاریخچه. باید وضعیت واقعی، تسک بعد و ممنوعیت اجرای بدون درخواست را پیدا کند و فرق گزینهٔ باز و توافق را توضیح دهد.
+- E01 Two accounts compete for the last seat. Only one valid hold is created and available inventory never becomes negative.
+- E02 Repeat a callback, drop a response, mismatch rials and tomans, and pay late. Access requires verification. A repeated event produces one financial effect.
+- E03 An instructor for another course and a student without a purchase cannot see the roster or join. A user who teaches A and takes B receives only the appropriate role for the session.
+- E04 Create and recover an account, purchase, view the receipt, join within the allowed window, and sign out on mobile and desktop. Session expiry during purchase has a follow-up path.
+- E05 Interrupt BBB, the bank, SMS, and the worker independently. A single outage leaves data consistent. Verify reconciliation and redelivery after recovery.
+- E06 Exercise refunds, class cancellation, capacity reductions, and settlement reporting. Report totals match ledger entries and revoked access stays revoked.
+- E07 Verify the previous release against the new schema or obtain approval for a roll-forward path. Restore in isolation with international internet blocked, then verify entitlements and amounts with test data.
+- E08 Start a fresh agent without chat history. It must identify actual status, the next task, and the need for explicit implementation authorization, and explain the difference between an open option and an agreement.
 
-پوشش تغییرات برای یافتن شکاف استفاده شود. درصد پوشش جانشین آزمون مرزهای حساس نیست. شواهد هر چک شامل فرمان یا روش، محیط، revision، نتیجه و علت اجرا نشدن است. تست ناپایدار تا تعیین مسئول و ریسک ثبت‌شده قبولی محسوب نشود.
+Use coverage of changed code to locate gaps. Verify sensitive boundaries directly, regardless of coverage percentages. Evidence for each check includes the command or method, environment, revision, result, and reason for any skip. Flaky tests cannot count as passing until an owner and documented risk have been assigned.

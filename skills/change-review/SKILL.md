@@ -2,7 +2,7 @@
 name: change-review
 description: Use for a read-only review of a diff against acceptance criteria.
 ---
-# بازبینی تغییر
+# Change Review
 
 Read [root instructions](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md). Select relevant references from [the map](../../docs/README.md).
 

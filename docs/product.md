@@ -1,18 +1,18 @@
-# دامنهٔ محصول
+# Product Scope
 
-مالک فعلی یک نفر است و بیشتر کار مهندسی را به مدل‌های مختلف می‌سپارد. مخاطب اولیه ایرانی و زیرساخت اجرا داخل ایران است. برآورد شروع حداکثر حدود ۱۰۰۰ حساب است. تعداد اتاق‌های هم‌زمان و نسبت افراد دارای میکروفون و دوربین هنوز اندازه‌گیری نشده‌اند. برای برنامه‌ریزی بار، اتاق ۱۰۰ نفره و چند اتاق را هم بیازمایید. این عدد تضمین ظرفیت نیست.
+The project currently has one owner who delegates most engineering work to different models. The initial audience is in Iran, and the runtime infrastructure will be hosted in Iran. The initial estimate is up to about 1,000 accounts. Concurrent rooms and the proportion of users with microphones and cameras have yet to be measured. Load planning should include tests with a 100-person room and with multiple rooms. The estimate carries no capacity guarantee.
 
-## نسخهٔ قابل فروش
+## Commercial release
 
-- مهمان دوره‌های منتشرشده، مدرس، پیش‌نیاز، سرفصل، تقویم جلسات، منطقهٔ زمانی، قیمت نهایی و مقررات لغو را پیش از پرداخت می‌بیند.
-- کاربر حساب می‌سازد، مالکیت مسیر تماس انتخابی را تأیید می‌کند، وارد می‌شود و امکان بازیابی حساب دارد. سابقهٔ خرید، رسید و کلاس‌های خود را می‌بیند.
-- دانشجو نوبت مشخصی را می‌خرد. پس از تأیید سرور، دسترسی فقط به جلسات همان نوبت می‌گیرد. برگشت ناموفق از بانک مسیر پیگیری دارد.
-- مدرس دعوت و تأیید می‌شود، برای دورهٔ خود پیش‌نویس و زمان جلسه ثبت می‌کند. مدیر انتشار را تأیید می‌کند. مدرس فقط فهرست لازم برای کلاس خودش را می‌بیند و جلسه را مدیریت می‌کند.
-- مدیر از پنل داخلی مدرس، انتشار، ظرفیت، لغو، مغایرت پرداخت، بازپرداخت و گزارش سهم مدرس را مدیریت می‌کند. عملیات حساس قابل حسابرسی‌اند.
-- پشتیبانی راه تماس داخلی و دستور رسیدگی به پرداخت معلق یا اختلال کلاس دارد. پشتیبانی به‌طور پیش‌فرض اختیار مالی ندارد.
+- Guests can see published courses, instructors, prerequisites, syllabi, session schedules, time zones, final prices, and cancellation terms before paying.
+- Users can create an account, verify ownership of the chosen contact channel, sign in, and recover the account. They can see their purchase history, receipts, and classes.
+- Students purchase a specific offering. After server-side confirmation, they gain access only to sessions for that offering. An unsuccessful return from the payment gateway has a follow-up path.
+- Instructors are invited and approved. They draft their courses and enter session times. An administrator approves publication. Instructors see only the roster information necessary for their own classes and manage their sessions.
+- Administrators use the internal panel to manage instructors, publishing, capacity, cancellations, payment discrepancies, refunds, and instructor share reports. Sensitive actions are auditable.
+- Support has a domestic contact channel and procedures for pending payments and class disruptions. Financial authority is withheld from support by default.
 
-## مرز انتشار
+## Release boundary
 
-اولین عرضه فقط کلاس زنده با مدرسان محدود و تسویهٔ کنترل‌شده است. درخواست عمومی مدرس، تسویهٔ خودکار چندفروشنده، ویدئوی ضبطی، آزمون، گواهی، آزمایشگاه برد، انجمن، فروشگاه و اشتراک در صف آینده‌اند. ضبط پیش‌فرض خاموش است. قبل از فعال‌سازی، رضایت، ماندگاری، دسترسی و هزینهٔ ذخیره بررسی شود.
+The first launch covers live classes only, with a limited set of instructors and controlled settlement. Public instructor applications, automated multi-vendor settlement, recorded video, exams, certificates, hardware-board labs, forums, a store, and subscriptions are deferred. Recording is off by default. Review consent, retention, access, and storage costs before enabling it.
 
-معیارهای پایش اولیه شامل موفقیت ثبت‌نام، نرخ تأیید پرداخت، تعداد پرداخت‌های بلاتکلیف، موفقیت ورود به جلسه و زمان بازیابی است. آستانه‌های تعهد خدمات پس از اندازه‌گیری و تصویب بودجه تعیین می‌شوند.
+Initial monitoring covers enrollment success, payment verification rate, unresolved payments, classroom join success, and recovery time. Set service commitment thresholds after measurement and budget approval.

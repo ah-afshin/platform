@@ -16,6 +16,7 @@ Read this first in every client. Answer the owner in Persian unless requested ot
 - Local reversible work within scope is the default. Check [risk rules](docs/security.md) before external writes, changing privileges, real transactions, migrations or releases. No implicit push, PR publication or deployment.
 - Keep business rules on the server. Respect module ownership, account scope, IRR and transaction invariants in [contracts](docs/contracts.md). Never make demo behavior a production fallback.
 - Verify with commands actually present. Record failures and skipped checks. Do not invent test results, change tests to hide defects or report a separate review you did not obtain.
+- Use English for repository documents. Preserve the Persian RTL requirements for the product UI. Consult the [development environment](docs/development-environment.md), [agent setup](docs/agent-setup.md), and [MCP guide](docs/mcp-servers.md) for workstation preparation. Keep machine-specific agent settings and credentials out of Git.
 
 ## Finish
 

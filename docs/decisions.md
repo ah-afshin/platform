@@ -1,29 +1,29 @@
-# دفتر تصمیم‌های معماری | خط پایهٔ ۱٫۰
+# Architecture Decision Log | Baseline 1.0
 
-«توافق» از گفت‌وگو آمده است. «مبنا» انتخاب اجرایی این طرح برای جزئیاتی است که مالک به قضاوت مهندسی واگذار کرده و با تأیید طرح معتبر می‌شود. «باز» نیازمند شاهد یا انتخاب تجاری است. رکوردهای زیر ADRهای کوتاه اولیه‌اند. برای تغییر معنادار، [الگو](templates/adr.md) را در docs/adr/ با شمارهٔ بعدی ثبت کنید، رکورد قبلی را به جایگزین پیوند دهید و قراردادها و برنامهٔ آزمون را هم تغییر دهید.
+**Agreed** reflects prior discussion. **Baseline** is the proposed implementation choice for details the owner delegated to engineering judgment. It takes effect on design approval. **Open** requires evidence or a business decision. The entries are initial short ADRs. For a material change, use the [template](templates/adr.md) in `docs/adr/` with the next number, link the earlier record to its replacement, and update the contracts and testing plan.
 
-| شناسه | وضعیت و تصمیم | دلیل، هزینه و زمان بازبینی |
+| ID | Status and decision | Rationale, cost, and review trigger |
 |---|---|---|
-| 001 | توافق · Monorepo و Modular Monolith برای هسته، سرویس رسانه و هویت جدا | تراکنش محلی و بازبینی یکپارچه برای تیم کوچک. انتشار هسته مشترک است. استخراج سرویس پس از مشاهدهٔ گلوگاه یا نیاز واقعی به انتشار مستقل |
-| 002 | مبنا · Django شاخهٔ LTS پشتیبانی‌شده + DRF + PostgreSQL | پنل مدیریت، ORM و تراکنش برای فروش کلاس. نسبت به NestJS هزینهٔ نگهداری دو زبان می‌پذیریم و با OpenAPI همگام می‌کنیم. Python و نسخه‌های دقیق در PLT-001 قفل می‌شوند |
-| 003 | توافق · Next.js App Router و TypeScript، Tailwind و shadcn/ui | صفحات عمومی قابل ایندکس و پنل مشترک. نگهداری اجزای واردشده با خود پروژه است |
-| 004 | مبنا · Keycloak خودمیزبان از مرحلهٔ حساب، OIDC و نشست سمت Django | آمادگی برای SSO و چند محصول به هزینهٔ سرویس اضافه. اتصال LDAP فقط با نیاز واقعی directory. حساب آموزشی و نقش‌های وابسته به کلاس در هسته |
-| 005 | مبنا · BigBlueButton خودمیزبان پشت adapter | قابلیت‌های تدریس و API آماده. تصویب نسخه و روش نصب به آزمون سازگاری و ظرفیت وابسته است. روش رسمی ماشین مجزا در صورت نبود مسیر کانتینری پشتیبانی‌شده با ثبت استثنا |
-| 006 | توافق · Docker Compose محلی و شروع تولید روی VPS ایران، Caddy و Ansible | هزینه و عملیات محدود. خرابی یک میزبان ممکن است کل وب را متوقف کند. Kubernetes پس از نیاز به هماهنگی چند میزبان و تیم نگهداری |
-| 007 | مبنا · Celery با Redis به محض نیاز به صف و S3-compatible داخلی هنگام نیاز به فایل | تحویل مجدد job محتمل است. PostgreSQL مرجع مالی می‌ماند. نسخه، مجوز Redis و امکان Valkey پیش از نصب بررسی شوند |
-| 008 | توافق · GitHub Actions، رجیستری، محیط آزمایش و انتشار تولید با تأیید | سهولت توسعه و وابستگی خارجی. نسخهٔ داخلی قابل بازیابی و مانور قطع اینترنت الزامی برای عرضه |
-| 009 | توافق · توسعه با Codex و مدل‌های دیگر، مستندات Markdown در Git | قابل‌حمل و ارزان، نیازمند بررسی تازگی مستندات در هر تغییر. MkDocs برای انتشار داخلی در صورت نیاز |
-| 010 | مبنا · کلاس پولی، دعوت مدرس، ثبت سهم و تسویهٔ دستی در ابتدا | کنترل مالی قبل از بازار عمومی. سیاست قرارداد و تسویه را مالک تعیین می‌کند |
-| 011 | مبنا · فارسی RTL، واحد ذخیره IRR و زمان UTC | جلوگیری از ابهام قیمت و تاریخ. تبدیل کنترل‌شده در مرز ارائه و درگاه |
+| 001 | Agreed · Monorepo and Modular Monolith, with separate media and identity services | Local transactions and integrated review for a small team. The core releases together. Extract a service when a bottleneck or a need for independent delivery is demonstrated |
+| 002 | Baseline · Supported Django LTS + DRF + PostgreSQL | Admin, ORM, and transactions for class sales. Compared with NestJS, accept the cost of two languages and keep them aligned with OpenAPI. Pin Python and exact versions in PLT-001 |
+| 003 | Agreed · Next.js App Router, TypeScript, Tailwind, and shadcn/ui | Indexable public pages and a shared portal. The project maintains the imported components |
+| 004 | Baseline · Self-hosted Keycloak from the accounts phase, OIDC, and Django-side sessions | SSO and multi-product readiness at the cost of an extra service. Add LDAP only for a demonstrated directory need. Educational accounts and class roles live in the core |
+| 005 | Baseline · Self-hosted BigBlueButton behind an adapter | Teaching features and an existing API. Approve the version and installation method after compatibility and capacity testing. If supported container deployment is unavailable, use the official separate-machine option and record the exception |
+| 006 | Agreed · Local Docker Compose, initial production on a VPS in Iran, Caddy, and Ansible | Limited costs and operations. Failure of one host may take down the entire web service. Adopt Kubernetes after a need for multi-host orchestration and a team to maintain it |
+| 007 | Baseline · Celery with Redis when queues are needed, and domestic S3-compatible storage when files are needed | Jobs may be redelivered. PostgreSQL remains the financial source of truth. Review the Redis version, license, and Valkey option before installation |
+| 008 | Agreed · GitHub Actions, a registry, staging, and approved production releases | Developer convenience and an external dependency. Launch requires a recoverable domestic copy and an internet outage drill |
+| 009 | Agreed · Development with Codex and other models, with Markdown documentation in Git | Portable and inexpensive. Check documentation for drift in every change. Use MkDocs for internal publishing if needed |
+| 010 | Baseline · Paid classes, instructor invitations, share accounting, and manual settlement initially | Financial controls before opening the marketplace. The owner defines contract and settlement policy |
+| 011 | Baseline · Persian RTL, IRR for storage, and UTC timestamps | Avoid ambiguity in price and date. Convert at the presentation and gateway boundaries under explicit rules |
 
-## انتخاب‌های باز و آخرین زمان تصمیم
+## Open choices and decision deadlines
 
-| پیش از | تصمیم و مسئول | شواهد لازم |
+| Before | Decision and owner | Required evidence |
 |---|---|---|
-| PLT-003 | مالک با پیشنهاد فنی · ایمیل یا موبایل و بازیابی، سرویس داخلی پیام | تحویل واقعی در شبکهٔ ایران، هزینه، پایداری، مهار سوءاستفاده |
-| PLT-005 | مالک · PSP یا پرداخت‌یار ایرانی، قرارداد مدرس، سهم، تعرفه، مالیات، لغو و استرداد | شرایط پذیرندگی، مستندات رسمی نسخه‌دار، واحد مبلغ، آزمایش، استعلام و گزارش تطبیق |
-| PLT-006 | مسئول عملیات و مالک · هم‌زمانی، شبکه، میزبان، دامنه و سقف هزینه | تست از ISPهای کاربران، ظرفیت پورت، TURN و بودجه |
-| PLT-007 | مالک · اهداف دسترس‌پذیری، RPO/RTO، ماندگاری داده، تماس رخداد و حقوق کاربران | هزینه، مانور واقعی بازیابی، بررسی مقررات و تعهدات |
-| پیش از اتصال خارجی | مالک · محل Git و رجیستری نهایی، مجوز سرویس و دسترسی | دسترس‌پذیری و شرایط ارائه در ایران، مسیر جایگزین داخلی |
+| PLT-003 | Owner with technical proposal · Email or mobile contact and recovery, domestic messaging provider | Delivery on Iranian networks, cost, reliability, and abuse controls |
+| PLT-005 | Owner · Iranian PSP or payment facilitator, instructor contract, revenue share, fees, tax, cancellations, and refunds | Merchant terms, versioned official documentation, amount unit, tests, inquiry, and reconciliation reports |
+| PLT-006 | Operations lead and owner · Concurrency, network, hosting, domains, and cost cap | Tests from user ISPs, port capacity, TURN, and budget |
+| PLT-007 | Owner · Availability objectives, RPO/RTO, retention, incident contact, and user rights | Cost, a real recovery drill, and review of regulations and commitments |
+| Before external integration | Owner · Final Git and registry hosting, service terms, and access | Availability and terms in Iran, plus a domestic fallback |
 
-انتخاب فروشنده، باز کردن حساب، خرید سرور و فعال‌سازی تراکنش واقعی از این تصمیم‌ها استنباط نمی‌شود.
+Vendor selection, account opening, server purchases, and live transactions require separate authorization.

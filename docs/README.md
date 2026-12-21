@@ -1,17 +1,21 @@
-# نقشهٔ مرجع
+# Reference Map
 
-| پرسش | مرجع اصلی |
+| Question | Primary reference |
 |---|---|
-| برای چه کسی چه چیزی می‌سازیم؟ | [محصول و دامنه](product.md) |
-| چه چیزی تصویب شده و چه چیزی نیازمند انتخاب است؟ | [دفتر تصمیم‌ها](decisions.md) |
-| سرویس‌ها، وابستگی‌ها و پوشه‌ها کدام‌اند؟ | [معماری](architecture.md) |
-| داده، مجوز، پرداخت و کلاس چگونه رفتار می‌کنند؟ | [قراردادها](contracts.md) |
-| رابط فارسی و استاندارد کد چیست؟ | [استانداردها](engineering.md) |
-| یک تسک چطور بین مدل‌ها جابه‌جا می‌شود؟ | [گردش کار](workflow.md) و [فهرست مهارت‌ها](../skills/README.md) |
-| چه اقدامی نیازمند مجوز است؟ | [امنیت](security.md) |
-| چه شواهدی برای تحویل لازم است؟ | [کیفیت](quality.md) |
-| انتشار، بازگشت و قطع ارتباط چگونه مدیریت می‌شوند؟ | [عملیات](operations.md) |
-| چه چیزی اول ساخته می‌شود؟ | [نقشهٔ راه](roadmap.md) و [وضعیت](../PROJECT_STATUS.md) |
-| چه چیزی از تجربهٔ قبلی برداشت شد؟ | [منابع و سازگاری ابزارها](sources.md) |
+| What are we building, and for whom? | [Product and scope](product.md) |
+| What has been agreed, and what remains open? | [Decision log](decisions.md) |
+| What services, dependencies, and directories are planned? | [Architecture](architecture.md) |
+| How do data, access, payments, and classes behave? | [Contracts](contracts.md) |
+| What are the Persian UI and code standards? | [Engineering standards](engineering.md) |
+| How do we hand off a task between models? | [Workflow](workflow.md) and [skill index](../skills/README.md) |
+| What requires authorization? | [Security](security.md) |
+| What evidence is required for delivery? | [Quality](quality.md) |
+| How do we handle releases, rollback, and outages? | [Operations](operations.md) |
+| What gets built first? | [Roadmap](roadmap.md) and [status](../PROJECT_STATUS.md) |
+| What carries forward from prior work? | [Sources and client compatibility](sources.md) |
+| How is the Windows workstation prepared? | [Development environment](development-environment.md) and [toolchain](toolchain.md) |
+| How do clients discover skills and MCP tools? | [Agent setup](agent-setup.md) and [MCP servers](mcp-servers.md) |
+| How do we troubleshoot or work offline? | [Troubleshooting](troubleshooting.md) and [offline development](offline-development.md) |
+| Which tooling steps remain? | [Tooling roadmap](tooling-roadmap.md) |
 
-الگوهای [کار](templates/task.md)، [تصمیم](templates/adr.md)، [تحویل](templates/handoff.md)، [رخداد](templates/incident.md) و [بازبینی تغییر](../.github/pull_request_template.md) برای کپی در زمان نیاز هستند. دستورالعمل‌های ثابت را در برگه‌های کار تکثیر نکنید.
+Copy the [task](templates/task.md), [decision](templates/adr.md), [handoff](templates/handoff.md), [incident](templates/incident.md), and [change review](../.github/pull_request_template.md) templates as needed. Keep standing instructions in their source documents.

@@ -2,7 +2,7 @@
 name: session-handoff
 description: Use at a material checkpoint or before changing models.
 ---
-# تحویل نشست
+# Session Handoff
 
 Read [root instructions](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md). Select relevant references from [the map](../../docs/README.md).
 

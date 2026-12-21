@@ -1,18 +1,18 @@
-# نقشهٔ تحویل
+# Delivery Roadmap
 
-هیچ ردیف این جدول دستور اجرا نیست. هر ردیف بزرگ را پیش از اجرا به PRهای کوچک با معیار پذیرش مستقل تقسیم کنید. مسیر بحرانی فروش از هویت، موجودی، پرداخت و کلاس می‌گذرد.
+Each row describes planned work. Split large rows into small PRs with independent acceptance criteria before execution. Identity, inventory, payments, and classrooms are on the critical path to sales.
 
-| شناسه | وابستگی و خروجی | معیار خروج |
+| ID | Dependencies and outcome | Exit criteria |
 |---|---|---|
-| [PLT-001](tasks/PLT-001.md) | پس از اجازهٔ شروع · اسکلت محلی و CI | اجرای تمیز، اتصال DB، smoke وب تا API، راهنمای تکرار |
-| PLT-002 | 001 · کاتالوگ و نوبت، پنل داخلی اولیه | دوره با دو نوبت، پیش‌نویس مخفی، زمان و قیمت فارسی، schema و client هماهنگ |
-| PLT-003 | 001 و انتخاب راه تماس · Keycloak و مجوز | ورود، خروج، بازیابی، دعوت مدرس، نقش ترکیبی و تست منع دسترسی |
-| PLT-004 | 002 و 003 · تقویم و خرید با adapter ساختگی | ظرفیت رقابتی، رزرو منقضی، تأیید تکراری، داشبورد و رسید آزمایشی |
-| PLT-005 | 004 و قرارداد مالی · PSP داخلی و گزارش سهم | sandbox معتبر، تطبیق، استرداد، audit و تسویهٔ دستی قابل بازبینی |
-| PLT-006 | 003 و 004 · BBB و پنل مدرس | ورود مجاز، کنترل جلسه، قطع شبکه، گزارش ظرفیت واقعی. بررسی میزبان زودتر ممکن است |
-| PLT-007 | از 001 تدریجی، پایان پس از 005 و 006 · عملیات | staging، انتشار با تأیید، monitoring، مانور برگشت و بازیابی داخلی |
-| PLT-008 | همهٔ بالا و مجوز عرضه · پایلوت محدود | کلاس آزمایشی کامل، پشتیبانی، شرایط استفاده، کنترل هزینه و تصمیم عرضه براساس نتیجه |
+| [PLT-001](tasks/PLT-001.md) | After start authorization · Local scaffold and CI | Clean startup, DB connection, web-to-API smoke test, reproducible guide |
+| PLT-002 | 001 · Catalog, offerings, and initial internal panel | One course with two offerings, hidden draft, Persian time and price display, aligned schema and client |
+| PLT-003 | 001 and contact channel decision · Keycloak and permissions | Sign-in, sign-out, recovery, instructor invitation, combined roles, and access denial tests |
+| PLT-004 | 002 and 003 · Schedule and purchases with a fake adapter | Contended capacity, expired holds, repeated verification, dashboard, and test receipt |
+| PLT-005 | 004 and financial agreement · Domestic PSP and share reporting | Valid sandbox, reconciliation, refunds, audit, and reviewable manual settlement |
+| PLT-006 | 003 and 004 · BBB and instructor panel | Authorized joins, session control, network outage handling, and measured capacity report. Hosting can be evaluated earlier |
+| PLT-007 | Incremental from 001, finishing after 005 and 006 · Operations | Staging, approved releases, monitoring, and domestic rollback and recovery drills |
+| PLT-008 | All preceding work and launch authorization · Limited pilot | Complete trial class, support, terms of use, cost controls, and a launch decision based on results |
 
-## پس از پایلوت
+## After the pilot
 
-اول مشکلات مشاهده‌شده و پایداری، سپس درخواست عمومی مدرس و تسویهٔ چندفروشنده با قرارداد مستقل. محتوا، آزمایشگاه و محصولات غیرآموزشی هرکدام discovery و ADR جدا می‌خواهند. قبل از رشد ترافیک، framework عمومی برای نیاز فرضی نسازید.
+Address observed problems and reliability first, then consider public instructor applications and multi-vendor settlement under a separate agreement. Content, labs, and non-educational products each require separate discovery and an ADR. Build general-purpose frameworks when observed traffic or concrete requirements justify them.

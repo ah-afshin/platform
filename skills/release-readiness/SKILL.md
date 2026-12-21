@@ -2,7 +2,7 @@
 name: release-readiness
 description: Use to assess a release or recovery plan without initiating deployment.
 ---
-# آمادگی انتشار
+# Release Readiness
 
 Read [root instructions](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md). Select relevant references from [the map](../../docs/README.md).
 

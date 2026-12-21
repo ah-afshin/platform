@@ -2,7 +2,7 @@
 name: task-plan
 description: Use when decomposing a feature, correction or cross-module change.
 ---
-# طراحی کار
+# Task Planning
 
 Read [root instructions](../../AGENTS.md) and [current status](../../PROJECT_STATUS.md). Select relevant references from [the map](../../docs/README.md).
 

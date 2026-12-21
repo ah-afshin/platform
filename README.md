@@ -1,20 +1,20 @@
-# پلتفرم | دفتر مهندسی ۱٫۰
+# Platform | Engineering Handbook 1.0
 
-پلتفرم فارسی برای فروش و برگزاری کلاس زنده، با شروع از Embedded Linux. این نسخه فقط شامل مستندات و دستورکارهاست. اجرای برنامه، نصب وابستگی و اتصال به سرور جزو این مرحله نیست.
+A Persian-language platform for selling and hosting live classes, starting with Embedded Linux. This release contains documentation and workflows only. Running the application, installing application dependencies, and connecting to a server are outside this phase.
 
-## شروع در ویندوز
+## Start on Windows
 
-محتویات ZIP را در ریشهٔ کلون خالی استخراج کنید. فایل AGENTS.md باید کنار پوشهٔ مخفی .git قرار بگیرد. پوشهٔ .git را جایگزین نکنید. در PowerShell داخل همان مسیر، با `git rev-parse --show-toplevel` و `git status --short --untracked-files=all` ریشه و تغییرات را ببینید. پیش از هر commit فایل‌ها را مرور کنید. برای خواندن این مجموعه هیچ نرم‌افزار خاصی لازم نیست.
+If starting from the original ZIP, extract it into the root of an empty clone. Place `AGENTS.md` alongside the hidden `.git` directory and retain the clone's existing `.git` directory. From that directory in PowerShell, run `git rev-parse --show-toplevel` and `git status --short --untracked-files=all` to verify the root and local changes. Review the files before each commit. The documents require no special software to read.
 
-## مسیر خواندن
+## Reading order
 
-۱. [راهنمای ایجنت](AGENTS.md) و [وضعیت واقعی](PROJECT_STATUS.md) نقطهٔ شروع هر نشست‌اند.
-۲. [نقشهٔ اسناد](docs/README.md) و [تصمیم‌ها](docs/decisions.md) چرایی انتخاب‌ها را توضیح می‌دهند.
-۳. [نقشهٔ راه](docs/roadmap.md) و [اولین کار](docs/tasks/PLT-001.md) ترتیب تحویل و مرز اولین تغییر را تعیین می‌کنند.
-۴. [مهارت‌ها](skills/README.md) دستورکارهای قابل استفاده در هر ابزار هستند.
+1. Start each session with the [agent guide](AGENTS.md) and [current status](PROJECT_STATUS.md).
+2. Consult the [document map](docs/README.md) and [decision log](docs/decisions.md) for the reasoning behind the design.
+3. Use the [roadmap](docs/roadmap.md) and [first task](docs/tasks/PLT-001.md) for the delivery sequence and scope of the first change.
+4. See [skills](skills/README.md) for portable workflows.
 
-## متن آماده برای شروع یک نشست بدون سابقه
+## Prompt for a session without prior context
 
-> ابتدا AGENTS.md و PROJECT_STATUS.md را از ریشه بخوان. وضعیت واقعی Git را بررسی کن. هدف فعلی، محدودیت‌ها، تصمیم‌های باز مرتبط و اولین کار مجاز را با مسیر سند بگو. اگر فقط درخواست بررسی یا طراحی داده‌ام، هیچ پیاده‌سازی انجام نده.
+> Read AGENTS.md and PROJECT_STATUS.md from the root first. Verify the actual Git state. Report the current goal, constraints, relevant open decisions, and first authorized task, with document paths. If I have only requested review or design, leave implementation for a separate request.
 
-برای شروع پیاده‌سازی در آینده می‌توانید صریحاً بگویید «طرح را تأیید می‌کنم. فقط PLT-001 را طبق معیارهای پذیرش اجرا کن. نتیجه و شواهد را در مخزن ثبت کن.» این مثال به‌خودی‌خود مجوز اجرا نیست.
+An example of explicit authorization for future implementation is “I approve the design. Implement only PLT-001 against its acceptance criteria. Record the outcome and evidence in the repository.” The example itself grants no authorization.
