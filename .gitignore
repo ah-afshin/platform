@@ -1,2 +1,17 @@
 # Machine-specific MCP launch paths and settings.
 /.codex/config.toml
+/.playwright-mcp/
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.venv/
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+next-env.d.ts
+*.tsbuildinfo
+playwright-report/
+test-results/

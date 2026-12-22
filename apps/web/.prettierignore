@@ -1,0 +1,7 @@
+.next
+next-env.d.ts
+pnpm-lock.yaml
+node_modules
+*.tsbuildinfo
+test-results
+playwright-report

@@ -14,6 +14,7 @@
 | What gets built first? | [Roadmap](roadmap.md) and [status](../PROJECT_STATUS.md) |
 | What carries forward from prior work? | [Sources and client compatibility](sources.md) |
 | How is the Windows workstation prepared? | [Development environment](development-environment.md) and [toolchain](toolchain.md) |
+| How do I start and test the application locally? | [Local development](local-development.md) |
 | How do clients discover skills and MCP tools? | [Agent setup](agent-setup.md) and [MCP servers](mcp-servers.md) |
 | How do we troubleshoot or work offline? | [Troubleshooting](troubleshooting.md) and [offline development](offline-development.md) |
 | Which tooling steps remain? | [Tooling roadmap](tooling-roadmap.md) |

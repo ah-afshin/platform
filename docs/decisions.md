@@ -27,3 +27,7 @@
 | Before external integration | Owner · Final Git and registry hosting, service terms, and access | Availability and terms in Iran, plus a domestic fallback |
 
 Vendor selection, account opening, server purchases, and live transactions require separate authorization.
+
+## PLT-001 implementation
+
+The owner authorized PLT-001 under the existing design. The local slice applies decisions 002, 003, 006, and 011 using Django LTS, DRF, PostgreSQL, Next.js with TypeScript and Tailwind, Docker Compose, and a Persian RTL page. [Local development](local-development.md) records the verified component versions and artifact sources. Docker Engine runs inside Ubuntu on WSL2 for this workstation. The local setup does not select production infrastructure or a deployment method.

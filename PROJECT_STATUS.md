@@ -2,12 +2,12 @@
 
 | Item | Status |
 |---|---|
-| Stage | English design package and local AI-assisted development environment preparation |
+| Stage | PLT-001 local end-to-end scaffold in review |
 | Observation | 2026-12-21, Windows x64, `D:\aha-temp\platform`, branch `main`, baseline `64b099d`. Working tree was clean before this documentation change |
-| Software | Design documents and agent workflows only. Application code, database, Dockerfile, executable CI, and deployments are planned |
+| Software | Next.js Persian status page, Django/DRF health API, PostgreSQL, local Compose and test configuration. A GitHub Actions workflow is present and awaits a remote run |
 | Current decisions | [Decision log](docs/decisions.md) |
-| Current work | Workstation ready for local PLT-001. Containerized PostgreSQL preflight passed with a locally built image |
-| Next application task | [PLT-001](docs/tasks/PLT-001.md), planned. First deliver the local web, API, and DB path, then run equivalent CI checks |
+| Current work | PLT-001 local acceptance passed on `codex/PLT-001-local-stack`, based on `fceb9b8` |
+| Next application task | [PLT-001](docs/tasks/PLT-001.md), review. PR #1 failed Chromium navigation. The browser loopback fix awaits a fresh CI run |
 | Workstation evidence | [Environment audit](docs/development-environment.md), [toolchain](docs/toolchain.md), [agent setup](docs/agent-setup.md), and [MCP verification](docs/mcp-servers.md) |
 
 The two historical source attachments are referenced in [sources](docs/sources.md), and were absent from the baseline clone. An early cloud prototype was separate from this repository. Its test results and implicit decisions are excluded from the project baseline. Import requires a specific owner request and independent review.
@@ -36,6 +36,10 @@ On 2026-12-21 at baseline `10b380c`, Windows restarted with owner authorization 
 ## Readiness checkpoint
 
 On 2026-12-21 at baseline `10b380c` on `main`, [workstation preflight](docs/development-environment.md#plt-001-workstation-preflight) passed for a PostgreSQL container built from signed and checksum-verified Ubuntu Base and Ubuntu APT packages. Compose passed SQL, interruption, recovery, and named-volume preservation. PyPI and npm package artifact endpoints responded successfully from WSL. The public registry layer download still failed. The local preflight does not set project versions or satisfy product acceptance. No application scaffold, test suite, or CI workflow exists yet.
+
+## PLT-001 local delivery checkpoint
+
+On 2026-12-21, the owner-authorized scaffold at `acd67ba` added `apps/api`, `apps/web`, `compose.yaml`, `infrastructure/`, and dependency locks. The PowerShell and WSL [runbook](docs/local-development.md) covers setup, development, checks, smoke, and shutdown. The local build, two migrations, three Python tests, web checks, and Windows Playwright runs passed. Real DB loss left liveness at 200 and changed readiness to 503 with the Persian outage message, then recovery returned readiness to 200. Compose shutdown preserved migration records. The Linux browser CDN returned HTTP 403, so the same browser spec ran against the WSL-hosted stack using Edge on Windows. The read-only GitHub Actions workflow is configured and remote CI is unverified. Resume from the [task evidence](docs/tasks/PLT-001.md#evidence) before proceeding to the catalog milestone.
 
 ## Update contract
 

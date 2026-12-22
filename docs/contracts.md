@@ -2,6 +2,12 @@
 
 This document defines target behavior. The endpoints below are preliminary. Once the API exists, the schema generated from DRF is authoritative for message shapes, and this document is authoritative for business rules. Resolve discrepancies in the change that introduces them.
 
+## Local service health
+
+- `GET /health/live` returns HTTP 200 with `{"status":"ok"}` while the Django process serves requests. It does not open a database connection.
+- `GET /health/ready` attempts a PostgreSQL query and returns HTTP 200 with `{"status":"ready"}` on success. A database error returns HTTP 503 with the stable code `database_unavailable` and a generic message. Neither endpoint stores or returns connection details. Both responses use `Cache-Control: no-store`.
+- The Persian status page reads readiness from the API on each render. It distinguishes a reported DB outage from an unreachable API. The page itself remains readable during either condition.
+
 ## Data and access
 
 - Create an Account with an internal UUID and a unique (issuer, subject) mapping. Changing the email address does not create a new account. Automatic identity linking by email is prohibited. Keycloak manages passwords and recovery. The Django BFF uses a trusted library for Authorization Code with PKCE, state and nonce, and validation of issuer, audience, signature, and expiry. Test secure server-side sessions, scoped HttpOnly cookies with Secure in production, a SameSite setting compatible with OIDC and bank redirects, CSRF protection for browser mutations, logout, and session revocation.
