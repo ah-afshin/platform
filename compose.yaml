@@ -63,12 +63,13 @@ services:
       retries: 20
   browser:
     profiles: [smoke]
+    network_mode: service:web
     build:
       context: .
       dockerfile: apps/web/Dockerfile
       target: browser
     environment:
-      PLAYWRIGHT_BASE_URL: http://web:3000
+      PLAYWRIGHT_BASE_URL: http://127.0.0.1:3000
     ipc: private
 
 volumes:

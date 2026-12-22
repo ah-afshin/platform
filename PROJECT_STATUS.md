@@ -7,7 +7,7 @@
 | Software | Next.js Persian status page, Django/DRF health API, PostgreSQL, local Compose and test configuration. A GitHub Actions workflow is present and awaits a remote run |
 | Current decisions | [Decision log](docs/decisions.md) |
 | Current work | PLT-001 local acceptance passed on `codex/PLT-001-local-stack`, based on `fceb9b8` |
-| Next application task | [PLT-001](docs/tasks/PLT-001.md), review. Confirm the local result and collect remote CI evidence when publication is authorized |
+| Next application task | [PLT-001](docs/tasks/PLT-001.md), review. PR #1 failed Chromium navigation. The browser loopback fix awaits a fresh CI run |
 | Workstation evidence | [Environment audit](docs/development-environment.md), [toolchain](docs/toolchain.md), [agent setup](docs/agent-setup.md), and [MCP verification](docs/mcp-servers.md) |
 
 The two historical source attachments are referenced in [sources](docs/sources.md), and were absent from the baseline clone. An early cloud prototype was separate from this repository. Its test results and implicit decisions are excluded from the project baseline. Import requires a specific owner request and independent review.

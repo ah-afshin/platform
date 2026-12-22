@@ -21,7 +21,7 @@ All commands below use the same Compose project `plt001`. Run from an account au
 | Setup | `sh infrastructure/import-ubuntu-base.sh`, then `docker compose -p plt001 build`, then `docker compose -p plt001 up -d --wait db`. Apply migrations with `docker compose -p plt001 run --rm --no-deps api uv run --no-sync python manage.py migrate --noinput` |
 | Dev | `docker compose -p plt001 up -d --wait db api web`. The builds and server start from the tracked source. After changes, build the changed service and rerun `up` |
 | Check | `sh infrastructure/check.sh plt001` runs Python formatting, lint, type, Django and test checks plus web formatting, lint, and types. `docker compose -p plt001 build web` runs the web production build |
-| Test | `docker compose -p plt001 build api-check && docker compose -p plt001 run --rm --no-deps api-check uv run --no-sync pytest --reuse-db`. For the browser, use `docker compose -p plt001 --profile smoke build browser && docker compose -p plt001 run --rm --no-deps browser` |
+| Test | `docker compose -p plt001 build api-check && docker compose -p plt001 run --rm --no-deps api-check uv run --no-sync pytest --reuse-db`. For the browser, first start the stack with the Dev command, then run `docker compose -p plt001 --profile smoke build browser && docker compose -p plt001 run --rm --no-deps browser` |
 | Smoke | `docker compose -p plt001 --profile smoke build browser`, then `sh infrastructure/smoke.sh plt001`. It checks the running stack, stops the project's DB, checks the outage, and restores the DB |
 | Down | `docker compose -p plt001 down` stops containers and preserves the named volume |
 
@@ -42,6 +42,8 @@ wsl.exe -d Ubuntu-24.04 -u root --cd $wslProject -- docker compose -p plt001 dow
 ~~~
 
 Open `http://localhost:3000` for the Persian page. The API's development-only loopback endpoints are `http://localhost:8000/health/live` and `http://localhost:8000/health/ready`. Only the web container requests the API on the rendering path. PostgreSQL uses a separate internal Compose network shared with Django and its test runner. The DB has no host port mapping. Liveness stays at 200 if PostgreSQL fails. Readiness returns 503 with a stable error code and the web page displays a Persian outage message.
+
+The browser container uses the running `web` service's network namespace and reaches Next.js at `http://127.0.0.1:3000` inside that namespace. Keep `web` running before starting either the browser test or the smoke script.
 
 ## Troubleshooting and rollback
 
