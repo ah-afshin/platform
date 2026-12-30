@@ -13,3 +13,4 @@ Authorization, data, migration, API compatibility, provider effects, rollout and
 - [ ] No secrets or personal data in artifacts
 - [ ] Task, status and affected contracts updated
 - [ ] Independent review or explicitly labelled self-review recorded
+- [ ] Milestone walkthrough matches source and is linked from task and onboarding

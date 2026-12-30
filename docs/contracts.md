@@ -16,6 +16,20 @@ This document defines target behavior. The endpoints below are preliminary. Once
 
 ## Purchases and concurrency
 
+## Implemented catalog boundary (PLT-002)
+
+`catalog` owns Course and Offering UUIDs. Course slugs and offering parentage are stable after creation. Authored content is plain text. Positive whole IRR prices fit PostgreSQL signed bigint; monetary API fields are decimal digit strings. Instants are stored in UTC and emitted in ISO 8601 with an offset. Public instructor labels confer no identity or permissions.
+
+Active internal staff need model add/change permission for drafts and separate `publish_course` / `publish_offering` permission for publication and all changes to previously published material. Writes use catalog services and append actor/action/object/time audit events atomically. No admin bulk actions or deletion. Published offerings require complete text and a published parent; withdrawal of a parent conceals its children immediately. Internal Django principals remain separate from future Account and OIDC identity; see [ADR 012](adr/012-catalog-and-staff-principals.md). No public authentication is implemented here.
+
+One request-time selector includes only published offerings with published parents and `enrollment_deadline > now`. All other states, exact-deadline and expired rows are concealed. Courses require at least one eligible offering. List counts, pagination and nested detail use that selector with ordering by `starts_at`, then UUID. Responses and server fetches are `no-store`. Missing and concealed courses share a 404 response; infrastructure failure is 503, never an empty list.
+
+`GET /api/v1/offerings/` uses fixed pages of 20 and `{count, next, previous, results}`; next/previous are page numbers or null. `page` is a positive integer, with invalid input returning 400 and nonexistent pages returning 404. `GET /api/v1/courses/{slug}/` includes content and the same eligible offerings. Public writes return 405. Catalog errors have `code`, generic `message`, and generated `request_id`; health responses remain unchanged. The generated schema in `contracts/openapi/v1.yaml` defines message shapes.
+
+Instructor drafting is deferred to PLT-003/006: only within active TeachingAssignments, immediate revocation after reassignment, and separate staff publication approval. Session creation and scheduling permissions remain outside PLT-002.
+
+## Purchases and concurrency (future milestones)
+
 1. Read the price from the server. Snapshot the integer amount in rials, currency IRR, cancellation policy version, and instructor share. Represent the amount in JSON as a string of decimal digits. Convert to tomans only with an explicit unit and without hidden rounding at the UI or PSP boundary. Treat browser-supplied amounts as untrusted.
 2. Lock the offering row in a short transaction. Check the deadline, active sales, previous purchases, unexpired holds, and active enrollments. When a seat is available, create a time-limited Hold and a pending Order. Set expiry using the server clock and the approved gateway policy. Active enrollments plus valid holds must never exceed capacity. Reusing the same key for the same account, operation, and payload returns the same result. A different payload with the same key returns 409.
 3. Create a separate PaymentAttempt. A bank callback only triggers a server-side inquiry. According to the PSP contract, match the merchant ID, order, amount, unit, status, and reference. Redirect data grants no access. On timeout, set the status to unknown and create a reconciliation job. Check for a prior debit before another attempt.

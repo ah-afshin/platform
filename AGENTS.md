@@ -21,3 +21,5 @@ Read this first in every client. Answer the owner in Persian unless requested ot
 ## Finish
 
 Inspect the complete diff including untracked files. Update the task, affected contracts, decisions and PROJECT_STATUS.md for material progress. Leave exact evidence, residual risk and a restart point. Summarize changed files and verification to the owner. Never mark future work done because a design exists.
+
+Every implementation milestone includes an English educational walkthrough in `docs/walkthroughs/PLT-NNN.md`, linked from the task and [onboarding index](docs/onboarding/README.md). Use the [walkthrough template](docs/templates/walkthrough.md), explain actual source and data flow, and distinguish exercised checks from instructions. Update it when implementation changes; link existing contracts instead of duplicating them. A missing or inaccurate walkthrough means the milestone is not done.

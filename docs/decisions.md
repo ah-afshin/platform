@@ -15,6 +15,7 @@
 | 009 | Agreed · Development with Codex and other models, with Markdown documentation in Git | Portable and inexpensive. Check documentation for drift in every change. Use MkDocs for internal publishing if needed |
 | 010 | Baseline · Paid classes, instructor invitations, share accounting, and manual settlement initially | Financial controls before opening the marketplace. The owner defines contract and settlement policy |
 | 011 | Baseline · Persian RTL, IRR for storage, and UTC timestamps | Avoid ambiguity in price and date. Convert at the presentation and gateway boundaries under explicit rules |
+| [012](adr/012-catalog-and-staff-principals.md) | Adopted · Isolated Django staff principals and catalog publication services | Keep future UUID/OIDC accounts separate; atomic audited publication, shared public visibility selector |
 
 ## Open choices and decision deadlines
 

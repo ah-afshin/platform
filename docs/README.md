@@ -3,6 +3,7 @@
 | Question | Primary reference |
 |---|---|
 | What are we building, and for whom? | [Product and scope](product.md) |
+| How can I learn and maintain the implementation? | [Developer onboarding](onboarding/README.md) |
 | What has been agreed, and what remains open? | [Decision log](decisions.md) |
 | What services, dependencies, and directories are planned? | [Architecture](architecture.md) |
 | How do data, access, payments, and classes behave? | [Contracts](contracts.md) |

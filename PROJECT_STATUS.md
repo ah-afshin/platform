@@ -2,12 +2,12 @@
 
 | Item | Status |
 |---|---|
-| Stage | PLT-001 local end-to-end scaffold in review |
+| Stage | PLT-001 merged and CI verified; PLT-002 implementation active |
 | Observation | 2026-12-21, Windows x64, `D:\aha-temp\platform`, branch `main`, baseline `64b099d`. Working tree was clean before this documentation change |
 | Software | Next.js Persian status page, Django/DRF health API, PostgreSQL, local Compose and test configuration. A GitHub Actions workflow is present and awaits a remote run |
 | Current decisions | [Decision log](docs/decisions.md) |
-| Current work | PLT-001 local acceptance passed on `codex/PLT-001-local-stack`, based on `fceb9b8` |
-| Next application task | [PLT-001](docs/tasks/PLT-001.md), review. PR #1 failed Chromium navigation. The browser loopback fix awaits a fresh CI run |
+| Current work | [PLT-002](docs/tasks/PLT-002.md), owner-authorized implementation on `codex/PLT-002-course-catalog`, from main `89cdb62`; owner-provided untracked specification preserved |
+| Next application task | Finish PLT-002 slices A, B and C and educational walkthroughs; PLT-003 remains outside scope |
 | Workstation evidence | [Environment audit](docs/development-environment.md), [toolchain](docs/toolchain.md), [agent setup](docs/agent-setup.md), and [MCP verification](docs/mcp-servers.md) |
 
 The two historical source attachments are referenced in [sources](docs/sources.md), and were absent from the baseline clone. An early cloud prototype was separate from this repository. Its test results and implicit decisions are excluded from the project baseline. Import requires a specific owner request and independent review.
@@ -42,5 +42,9 @@ On 2026-12-21 at baseline `10b380c` on `main`, [workstation preflight](docs/deve
 On 2026-12-21, the owner-authorized scaffold at `acd67ba` added `apps/api`, `apps/web`, `compose.yaml`, `infrastructure/`, and dependency locks. The PowerShell and WSL [runbook](docs/local-development.md) covers setup, development, checks, smoke, and shutdown. The local build, two migrations, three Python tests, web checks, and Windows Playwright runs passed. Real DB loss left liveness at 200 and changed readiness to 503 with the Persian outage message, then recovery returned readiness to 200. Compose shutdown preserved migration records. The Linux browser CDN returned HTTP 403, so the same browser spec ran against the WSL-hosted stack using Edge on Windows. The read-only GitHub Actions workflow is configured and remote CI is unverified. Resume from the [task evidence](docs/tasks/PLT-001.md#evidence) before proceeding to the catalog milestone.
 
 ## Update contract
+
+### PLT-001 reconciliation, 2026-12-31
+
+Read-only GitHub API inspection confirmed PR #1 merged on 2026-12-22 at `89cdb6228609e13c788f74f52d8c2158550bfba4`. [PR CI](https://github.com/ah-afshin/platform/actions/runs/51120459076) at `ad97ba5` and [main CI](https://github.com/ah-afshin/platform/actions/runs/51157288606) at `89cdb62` both report `completed/success`. Remote main was independently checked with `git ls-remote`. Earlier checkpoints above describe historical observations, including the Chromium failure; they are not current blockers. No deployment is claimed. The isolated PLT-001 reproduction and PLT-002 evidence are tracked in the task sheets.
 
 Replace this summary after each material change. Record the task ID, status, actual date, branch, verifiable baseline, changed paths, checks run and skipped, blockers, residual risk, and one next step. Keep long history in Git and task sheets. Use observed commit IDs.
