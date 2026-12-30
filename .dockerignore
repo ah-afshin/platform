@@ -1,4 +1,5 @@
 .git
+.verification
 .codex
 .playwright-mcp
 **/.env

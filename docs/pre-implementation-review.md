@@ -20,6 +20,10 @@ Reviewed on 2026-12-21 in the Windows checkout on `main` at `ffa4d43`. This is a
 
 ## Follow-up notes
 
+### Resolutions at PLT-002, 2026-12-31
+
+PLT-001 merged at `89cdb62` with successful PR/main CI after the loopback fix; the earlier findings above remain historical. [PLT-002](tasks/PLT-002.md) and [ADR 012](adr/012-catalog-and-staff-principals.md) resolve the affected catalog boundary: internal staff edit drafts, separate permission controls publication and changes to published history, instructor labels are display-only, and no instructor editing/session creation is implemented. Future active-assignment draft access and immediate revocation are recorded in the contract for PLT-003/006. Vazirmatn is bundled under OFL with local assets, basic tokens and responsive catalog verification. Purchase hold policy, outbox and session permissions remain future decisions.
+
 - At PLT-001 kickoff, pin compatible supported versions and check access to the actual Python, npm, and container artifacts from the selected execution environment. A metadata response alone is insufficient evidence that a clean build will work.
 - Define the local command behavior, including what performs the deployment-independent DB setup, what is meant by a clean environment, how port conflicts are handled, and how normal shutdown preserves named volumes. Use a disposable test stack for DB interruption and recovery.
 - Verify the first real vertical slice with the Persian browser page, API liveness, API readiness, and real PostgreSQL in healthy, unavailable, and recovered states. Record the observed results from the same Playwright path, including any skipped environment. Keep the tests runnable without MCP.

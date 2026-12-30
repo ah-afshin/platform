@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export const dynamic = "force-dynamic";
 
 type Status = "ready" | "database" | "api";
@@ -35,6 +37,11 @@ export default async function StatusPage() {
 
   return (
     <main>
+      <nav aria-label="راهبری اصلی">
+        <Link href="/courses" prefetch={false}>
+          مشاهدهٔ دوره‌ها
+        </Link>
+      </nav>
       <header>
         <p className="brand">پلتفرم آموزش زنده</p>
         <h1>وضعیت سامانه</h1>

@@ -17,7 +17,13 @@ if [ "$mode" = --write ]; then
     cp "$temporary/schema.ts" packages/api-client/src/schema.ts
 else
     expected=${CONTRACT_EXPECTED_ROOT:-.}
-    cmp "$expected/contracts/openapi/v1.yaml" "$temporary/v1.yaml"
-    cmp "$expected/packages/api-client/src/schema.ts" "$temporary/schema.ts"
+    if ! cmp -s "$expected/contracts/openapi/v1.yaml" "$temporary/v1.yaml"; then
+        echo 'Generated schema is missing or stale: contracts/openapi/v1.yaml' >&2
+        exit 3
+    fi
+    if ! cmp -s "$expected/packages/api-client/src/schema.ts" "$temporary/schema.ts"; then
+        echo 'Generated types are missing or stale: packages/api-client/src/schema.ts' >&2
+        exit 3
+    fi
     echo 'Schema and generated TypeScript match.'
 fi

@@ -181,3 +181,60 @@ def test_admin_post_permissions(client: Client, publisher: User, course: Course)
         == 302
     )
     assert Course.objects.get(slug="admin-created").ever_published
+
+
+def test_admin_offering_create_edit_and_publish(client: Client, publisher: User, course: Course) -> None:
+    client.force_login(publisher)
+    start = timezone.now() + timedelta(days=30)
+    values = {
+        "course": str(course.pk),
+        "instructor_label": "Synthetic instructor",
+        "capacity": "20",
+        "price_irr": "12500000",
+        "state": "draft",
+        "_save": "Save",
+    }
+    for field, instant in (
+        ("starts_at", start),
+        ("ends_at", start + timedelta(days=10)),
+        ("enrollment_deadline", start - timedelta(days=2)),
+    ):
+        values[f"{field}_0"] = instant.strftime("%Y-%m-%d")
+        values[f"{field}_1"] = instant.strftime("%H:%M:%S")
+    assert client.post("/admin/catalog/offering/add/", values).status_code == 302
+    obj = Offering.objects.get(course=course)
+    url = f"/admin/catalog/offering/{obj.pk}/change/"
+    values.update(state="published", price_irr="18000000")
+    assert client.post(url, values).status_code == 302
+    obj.refresh_from_db()
+    assert obj.state == State.PUBLISHED and obj.price_irr == 18000000
+    assert obj.ever_published
+    assert CatalogEvent.objects.filter(object_id=obj.pk).count() == 2
+    values["starts_at_0"] = (start + timedelta(days=20)).strftime("%Y-%m-%d")
+    assert client.post(url, values).status_code == 200
+    obj.refresh_from_db()
+    assert obj.starts_at.date() == start.date()
+    values["starts_at_0"] = start.strftime("%Y-%m-%d")
+    values["price_irr"] = "12500000"
+    assert client.post("/admin/catalog/offering/add/", values).status_code == 302
+    assert Offering.objects.filter(course=course, state=State.PUBLISHED).count() == 2
+    assert set(Offering.objects.filter(course=course).values_list("price_irr", flat=True)) == {
+        12500000,
+        18000000,
+    }
+    assert client.post(f"/admin/catalog/offering/{obj.pk}/delete/", {}).status_code == 403
+    assert (
+        client.post(
+            "/admin/catalog/offering/",
+            {
+                "action": "delete_selected",
+                "_selected_action": str(obj.pk),
+                "post": "yes",
+            },
+        ).status_code
+        == 200
+    )
+    assert Offering.objects.filter(pk=obj.pk).exists()
+    csrf_client = Client(enforce_csrf_checks=True)
+    csrf_client.force_login(publisher)
+    assert csrf_client.post(url, values).status_code == 403

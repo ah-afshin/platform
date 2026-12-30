@@ -1,6 +1,6 @@
 # Platform | Engineering Handbook 1.0
 
-A Persian-language platform for selling and hosting live classes, starting with Embedded Linux. The first implementation provides a local Persian service-status page backed by a Django API and PostgreSQL.
+A Persian-language platform for selling and hosting live classes, starting with Embedded Linux. The implementation provides a local service-status page and public course catalog backed by Django and PostgreSQL, with internal staff publication through Django admin.
 
 ## Start on Windows
 
@@ -16,6 +16,7 @@ The [local development guide](docs/local-development.md) covers the Persian stat
 2. Consult the [document map](docs/README.md) and [decision log](docs/decisions.md) for the reasoning behind the design.
 3. Use the [roadmap](docs/roadmap.md) and [first task](docs/tasks/PLT-001.md) for the delivery sequence and scope of the first change.
 4. See [skills](skills/README.md) for portable workflows.
+5. Follow [developer onboarding and milestone walkthroughs](docs/onboarding/README.md) to learn the actual code and practice safe changes.
 
 ## Prompt for a session without prior context
 

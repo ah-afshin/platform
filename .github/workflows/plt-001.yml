@@ -1,4 +1,4 @@
-name: PLT-001 local stack
+name: Platform local stack
 
 on:
   pull_request:
@@ -11,9 +11,9 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
-      PROJECT: plt001-ci
+      PROJECT: platform-ci
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -32,10 +32,13 @@ jobs:
           docker compose -p "$PROJECT" run --rm --no-deps api uv run --no-sync python manage.py migrate --noinput
           sh infrastructure/check.sh "$PROJECT"
           docker compose -p "$PROJECT" up -d --wait --wait-timeout 90 db api web
+          sh infrastructure/migration-upgrade.sh "$PROJECT-upgrade"
+          sh infrastructure/catalog-smoke.sh "$PROJECT"
           sh infrastructure/smoke.sh "$PROJECT"
       - name: Remove disposable CI project
         if: always()
         run: |
           if [ -f .env ]; then
             docker compose -p "$PROJECT" down --volumes
+            docker compose -p "$PROJECT-upgrade" down --volumes
           fi

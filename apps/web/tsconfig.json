@@ -3,7 +3,9 @@
     "target": "ES2022",
     "lib": ["dom", "dom.iterable", "esnext"],
     "strict": true,
-    "paths": { "@platform/api-client": ["../../packages/api-client/src/index.ts"] },
+    "paths": {
+      "@platform/api-client": ["../../packages/api-client/src/index.ts"]
+    },
     "allowJs": false,
     "noEmit": true,
     "esModuleInterop": true,
