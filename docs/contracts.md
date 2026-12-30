@@ -14,8 +14,6 @@ This document defines target behavior. The endpoints below are preliminary. Once
 - Course holds durable content. Offering is a sellable run with capacity, price, deadline, and time zone. Each offering has multiple sessions and can have multiple TeachingAssignments. Require positive capacity and initial sale price, a start before the end, a deadline before the start, and capacity at least as high as current commitments. Archiving preserves purchase history.
 - Guests see only published public data. Students see only their own purchases and entitlements. Approved instructors see only sessions and the necessary roster for assigned offerings. Content administrators handle publishing only. Finance administrators handle financial operations only and must record a reason. Roles can be combined. Check authorization per object and request, including lists, exports, admin, and jobs. Revoking a teaching assignment blocks subsequent access.
 
-## Purchases and concurrency
-
 ## Implemented catalog boundary (PLT-002)
 
 `catalog` owns Course and Offering UUIDs. Course slugs and offering parentage are stable after creation. Authored content is plain text. Positive whole IRR prices fit PostgreSQL signed bigint; monetary API fields are decimal digit strings. Instants are stored in UTC and emitted in ISO 8601 with an offset. Public instructor labels confer no identity or permissions.

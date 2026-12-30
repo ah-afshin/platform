@@ -1,0 +1,201 @@
+openapi: 3.0.3
+info:
+  title: Platform public catalog API
+  version: 1.0.0
+paths:
+  /api/v1/courses/{slug}/:
+    get:
+      operationId: courses_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - courses
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogError'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogError'
+          description: ''
+  /api/v1/offerings/:
+    get:
+      operationId: offerings_list
+      parameters:
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: Positive page number; fixed page size 20.
+      tags:
+      - offerings
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferingPage'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogError'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogError'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogError'
+          description: ''
+components:
+  schemas:
+    CatalogError:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        request_id:
+          type: string
+          format: uuid
+      required:
+      - code
+      - message
+      - request_id
+    Course:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        title:
+          type: string
+          readOnly: true
+        summary:
+          type: string
+          readOnly: true
+        prerequisites:
+          type: string
+          readOnly: true
+        syllabus:
+          type: string
+          readOnly: true
+        offerings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Offering'
+          readOnly: true
+      required:
+      - id
+      - offerings
+      - prerequisites
+      - slug
+      - summary
+      - syllabus
+      - title
+    CurrencyEnum:
+      enum:
+      - IRR
+      type: string
+      description: '* `IRR` - IRR'
+    Offering:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        course_slug:
+          type: string
+        course_title:
+          type: string
+        course_summary:
+          type: string
+        instructor_label:
+          type: string
+          readOnly: true
+        starts_at:
+          type: string
+          format: date-time
+          readOnly: true
+        ends_at:
+          type: string
+          format: date-time
+          readOnly: true
+        enrollment_deadline:
+          type: string
+          format: date-time
+          readOnly: true
+        price_irr:
+          type: string
+          readOnly: true
+          pattern: ^[0-9]+$
+        currency:
+          allOf:
+          - $ref: '#/components/schemas/CurrencyEnum'
+          readOnly: true
+          default: IRR
+      required:
+      - course_slug
+      - course_summary
+      - course_title
+      - currency
+      - ends_at
+      - enrollment_deadline
+      - id
+      - instructor_label
+      - price_irr
+      - starts_at
+    OfferingPage:
+      type: object
+      properties:
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type: integer
+          nullable: true
+        previous:
+          type: integer
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Offering'
+      required:
+      - count
+      - next
+      - previous
+      - results

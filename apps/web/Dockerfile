@@ -1,4 +1,4 @@
-FROM platform-local/ubuntu-base:24.04.5 AS web
+FROM platform-local/ubuntu-base:24.04.5 AS web-tools
 
 RUN apt-get update -o Acquire::Languages=none \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl xz-utils \
@@ -14,6 +14,9 @@ WORKDIR /app
 COPY apps/web/package.json apps/web/pnpm-lock.yaml ./
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile --ignore-scripts --network-concurrency=8 --fetch-timeout=600000
+FROM web-tools AS web
+COPY packages/api-client/ /packages/api-client/
+COPY contracts/openapi/ /contracts/openapi/
 COPY apps/web/ ./
 RUN pnpm build
 
