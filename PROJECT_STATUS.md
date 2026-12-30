@@ -2,15 +2,27 @@
 
 | Item | Status |
 |---|---|
-| Stage | PLT-001 merged and CI verified; PLT-002 implementation active |
-| Observation | 2026-12-21, Windows x64, `D:\aha-temp\platform`, branch `main`, baseline `64b099d`. Working tree was clean before this documentation change |
-| Software | Next.js Persian status page, Django/DRF health API, PostgreSQL, local Compose and test configuration. A GitHub Actions workflow is present and awaits a remote run |
+| Stage | PLT-002 local acceptance complete; owner review and remote CI pending |
+| Observation | 2026-12-31 (Asia/Tehran), Windows x64 / Ubuntu 24.04 WSL, `D:\aha-temp\platform`, branch `codex/PLT-002-course-catalog`, code checkpoint `9ec82a0`, from main `89cdb62` |
+| Software | Persian status and catalog pages, Django/DRF health and read catalog APIs, PostgreSQL, staff admin, generated OpenAPI/TypeScript and extended shared CI path. PLT-001 remote CI passed; PLT-002 remote CI is unverified |
 | Current decisions | [Decision log](docs/decisions.md) |
-| Current work | [PLT-002](docs/tasks/PLT-002.md), owner-authorized implementation on `codex/PLT-002-course-catalog`, from main `89cdb62`; owner-provided untracked specification preserved |
-| Next application task | Finish PLT-002 slices A, B and C and educational walkthroughs; PLT-003 remains outside scope |
+| Current work | [PLT-002](docs/tasks/PLT-002.md) ready for owner review, with [self-review](docs/reviews/PLT-002.md) and [session handoff / PR draft](docs/handoffs/PLT-002.md). The owner-provided task was preserved and included |
+| Next application task | Review PLT-002; obtain publication authorization before push/PR. Do not begin PLT-003 without its task and owner approval |
 | Workstation evidence | [Environment audit](docs/development-environment.md), [toolchain](docs/toolchain.md), [agent setup](docs/agent-setup.md), and [MCP verification](docs/mcp-servers.md) |
 
 The two historical source attachments are referenced in [sources](docs/sources.md), and were absent from the baseline clone. An early cloud prototype was separate from this repository. Its test results and implicit decisions are excluded from the project baseline. Import requires a specific owner request and independent review.
+
+## Current restart point: PLT-002
+
+Three local implementation commits: `32443a1` (A), `1a6ae8e` (B), `9ec82a0` (C). Final evidence below is for the source committed at `9ec82a0`; the completion record is a subsequent documentation-only change. No push, PR publication, merge or deployment occurred for PLT-002.
+
+Fresh migration, preserved PLT-001 upgrade, marker-preservation upgrade script, 22 PostgreSQL Python tests, six Vitest component tests, production web build, Ruff/mypy/web checks, migration drift and deterministic generated-contract checks passed. Deliberately stale and missing generated files were rejected with the designated drift exit code. Eleven Edge/Playwright test executions passed on real WSL services: eight catalog cases at 360/1280 px and three PLT-001 health cases across DB readiness, outage and recovery. The fresh SSR probe verified price changes, withdrawal and concealed metadata; DEBUG=False admin login/CSS returned 200. The original API smoke script also observed live=200 and ready=200/503/200.
+
+Linux Chromium download failed with the provider's geographic HTTP 403. The extended Linux browser scripts and PLT-002 GitHub Actions run remain unexecuted; Windows Edge exercised byte-identical specs using the same pinned Playwright 1.66.1. An independent review was not obtained. See task evidence for commands, initial failures and exact limitations.
+
+The successful synthetic `plt002-acceptance` stack is healthy at web port 3025 and API port 8025; keep a WSL development shell open while inspecting it. Other task-created test containers were stopped with volumes preserved. No usable staff user or password was seeded; provision one interactively as documented. The [onboarding index](docs/onboarding/README.md), retrospective PLT-001 walkthrough, PLT-002 walkthrough and template are now part of milestone Definition of Done.
+
+All checkpoints below are historical observations. They do not replace the current restart point or the reconciled task evidence.
 
 ## Preparation checkpoint
 
@@ -29,7 +41,7 @@ On 2026-12-21, a documentation self-review on `main` at `ffa4d43` recorded findi
 
 On 2026-12-21, from the Windows checkout on `main` at `1af18c8`, the owner requested Docker and PostgreSQL preparation and approved activation of WSL2. The WSL installer returned exit code 0, and WSL 3.0.5.0 with kernel 6.18.58.1-1 was verified. WSL defaults to version 2, but the follow-up Ubuntu install reported that the changes require a restart. No Linux distribution was registered at the last check. The official Docker Desktop and Docker Engine download endpoints and Docker Hub registry returned HTTP 403. The Microsoft Store lookup required source agreements. PostgreSQL is planned as an official development container, with the exact project version to be pinned in PLT-001. See the [installation record](docs/development-environment.md#docker-and-postgresql-installation-attempt) for the network evidence and remaining engine and SQL checks.
 
-## Restart point
+## Historical workstation restart point
 
 On 2026-12-21 at baseline `10b380c`, Windows restarted with owner authorization at 04:45:37 local time. Ubuntu 24.04.5 LTS was installed under WSL2. Docker Engine 29.1.3 and Compose 2.40.3 ran a disposable container from a locally assembled image. The official PostgreSQL image pull failed. Ubuntu's native PostgreSQL 16.16 fallback accepted local connections and returned `1` to `SELECT 1`. The [workstation installation record](docs/development-environment.md#post-restart-continuation) contains the detailed evidence and remaining registry blocker. PLT-001 remains planned at the owner's direction. Workstation-specific files and tools stay outside Git.
 
