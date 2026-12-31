@@ -2,17 +2,17 @@
 
 | Item | Status |
 |---|---|
-| Stage | PLT-002 local acceptance complete; owner review and remote CI pending |
+| Stage | PLT-002 merged and CI verified; PLT-003 authorized, environment feasibility in progress |
 | Observation | 2026-12-31 (Asia/Tehran), Windows x64 / Ubuntu 24.04 WSL, `D:\aha-temp\platform`, branch `codex/PLT-002-course-catalog`, code checkpoint `9ec82a0`, from main `89cdb62` |
-| Software | Persian status and catalog pages, Django/DRF health and read catalog APIs, PostgreSQL, staff admin, generated OpenAPI/TypeScript and extended shared CI path. PLT-001 remote CI passed; PLT-002 remote CI is unverified |
+| Software | Persian status and catalog pages, Django/DRF health and read catalog APIs, PostgreSQL, staff admin, generated OpenAPI/TypeScript and extended shared CI path. PLT-001 remote CI passed; PLT-002 PR and main CI independently verified successful |
 | Current decisions | [Decision log](docs/decisions.md) |
-| Current work | [PLT-002](docs/tasks/PLT-002.md) ready for owner review, with [self-review](docs/reviews/PLT-002.md) and [session handoff / PR draft](docs/handoffs/PLT-002.md). The owner-provided task was preserved and included |
-| Next application task | Review PLT-002; obtain publication authorization before push/PR. Do not begin PLT-003 without its task and owner approval |
+| Current work | [PLT-003](docs/tasks/PLT-003.md), branch `codex/PLT-003-identity-accounts`, baseline `1227c7b` |
+| Next application task | Owner authorized PLT-003 local identity/accounts implementation; UI-001 deferred; no push, PR, deployment or PLT-004 |
 | Workstation evidence | [Environment audit](docs/development-environment.md), [toolchain](docs/toolchain.md), [agent setup](docs/agent-setup.md), and [MCP verification](docs/mcp-servers.md) |
 
 The two historical source attachments are referenced in [sources](docs/sources.md), and were absent from the baseline clone. An early cloud prototype was separate from this repository. Its test results and implicit decisions are excluded from the project baseline. Import requires a specific owner request and independent review.
 
-## Current restart point: PLT-002
+## Historical local restart point: PLT-002
 
 Three local implementation commits: `32443a1` (A), `1a6ae8e` (B), `9ec82a0` (C). Final evidence below is for the source committed at `9ec82a0`; the completion record is a subsequent documentation-only change. No push, PR publication, merge or deployment occurred for PLT-002.
 
@@ -60,3 +60,7 @@ On 2026-12-21, the owner-authorized scaffold at `acd67ba` added `apps/api`, `app
 Read-only GitHub API inspection confirmed PR #1 merged on 2026-12-22 at `89cdb6228609e13c788f74f52d8c2158550bfba4`. [PR CI](https://github.com/ah-afshin/platform/actions/runs/51120459076) at `ad97ba5` and [main CI](https://github.com/ah-afshin/platform/actions/runs/51157288606) at `89cdb62` both report `completed/success`. Remote main was independently checked with `git ls-remote`. Earlier checkpoints above describe historical observations, including the Chromium failure; they are not current blockers. No deployment is claimed. The isolated PLT-001 reproduction and PLT-002 evidence are tracked in the task sheets.
 
 Replace this summary after each material change. Record the task ID, status, actual date, branch, verifiable baseline, changed paths, checks run and skipped, blockers, residual risk, and one next step. Keep long history in Git and task sheets. Use observed commit IDs.
+
+## PLT-003 kickoff reconciliation
+
+Remote main matches local baseline `1227c7bfe6b35af99e70b0e90a7e00a7d030745d`. PLT-002 PR/main CI were independently read as completed/success; see its task reconciliation. Owner approved Keycloak email verification/recovery with Mailpit only in local development and isolated CI. Production channel/provider remain undecided. UI-001 is deferred. Existing untracked owner task is retained. Earlier local-only restart statements are historical.
