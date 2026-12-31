@@ -2,15 +2,25 @@
 
 | Item | Status |
 |---|---|
-| Stage | PLT-002 merged and CI verified; PLT-003 authorized, environment feasibility in progress |
-| Observation | 2026-12-31 (Asia/Tehran), Windows x64 / Ubuntu 24.04 WSL, `D:\aha-temp\platform`, branch `codex/PLT-002-course-catalog`, code checkpoint `9ec82a0`, from main `89cdb62` |
-| Software | Persian status and catalog pages, Django/DRF health and read catalog APIs, PostgreSQL, staff admin, generated OpenAPI/TypeScript and extended shared CI path. PLT-001 remote CI passed; PLT-002 PR and main CI independently verified successful |
+| Stage | PLT-003 local implementation in review; Linux browser and new remote CI pending |
+| Observation | 2026-12-31 (Asia/Tehran), Windows x64 / Ubuntu 24.04 WSL, `D:\aha-temp\platform`, branch `codex/PLT-003-identity-accounts`, implementation checkpoint `e23269b`, from merged main `1227c7b` |
+| Software | Persian status/catalog/account/teaching pages, Django/DRF public APIs, isolated public sessions, staff invitations and TeachingAssignment, optional real local Keycloak/Mailpit, PostgreSQL and generated contracts. PLT-001 remote CI passed; PLT-002 PR and main CI independently verified successful |
 | Current decisions | [Decision log](docs/decisions.md) |
 | Current work | [PLT-003](docs/tasks/PLT-003.md), branch `codex/PLT-003-identity-accounts`, baseline `1227c7b` |
-| Next application task | Owner authorized PLT-003 local identity/accounts implementation; UI-001 deferred; no push, PR, deployment or PLT-004 |
+| Next application task | Review PLT-003 local commits; obtain missing Linux/remote CI evidence and independent authorization review before release. UI-001 deferred; no push, PR, deployment or PLT-004 |
 | Workstation evidence | [Environment audit](docs/development-environment.md), [toolchain](docs/toolchain.md), [agent setup](docs/agent-setup.md), and [MCP verification](docs/mcp-servers.md) |
 
 The two historical source attachments are referenced in [sources](docs/sources.md), and were absent from the baseline clone. An early cloud prototype was separate from this repository. Its test results and implicit decisions are excluded from the project baseline. Import requires a specific owner request and independent review.
+
+## Current restart point: PLT-003
+
+Local identity/accounts and scoped teaching are implemented. Real Windows Edge against WSL services passed verified registration, captured recovery, stable UUID, cookie isolation, local logout/SSO, two instructor invitations/assignments, cross-offering denial, immediate revocation and suspension. The shared check passed 41 PostgreSQL tests (including independent-connection races), six component tests, strict types/lint, migration drift and generated-contract checks. A populated PLT-002 baseline upgrade preserved staff, authored catalog IDs/content and publication history. Core-only catalog/health browser and outage checks passed unchanged.
+
+Use [task evidence](docs/tasks/PLT-003.md), [walkthrough](docs/walkthroughs/PLT-003.md), [runbook](docs/local-identity.md), [self-review](docs/reviews/PLT-003.md) and [handoff](docs/handoffs/PLT-003.md), not historical session summaries. Local commits separate environment, backend, teaching UI/authorization and acceptance/handoff. Production contact/provider remain undecided. No staff SSO, public staff principals, purchases, theme migration or PLT-004 was added.
+
+Linux browser image acquisition was attempted again and failed downloading Headless Shell 161.0.8219.4 / revision 1260. That container path remains locally unverified; the workflow is configured but new remote CI is not run because publication is not authorized. Only self-review was performed; independent authorization review remains a release gate. Real identity is not claimed from mock tests.
+
+The accepted synthetic stack is `plt003-identity-utf8` on 3033/8033, Keycloak 8080 and Mailpit 8125. Keep its original restricted external secrets and volumes. The core-only regression stack is `plt003-regression` on 3035/8035. All PLT-002 stacks were preserved. See handoff for exact local overrides and restart constraints. Next safe step is review and outstanding platform verification, not PLT-004.
 
 ## Historical local restart point: PLT-002
 
@@ -64,3 +74,7 @@ Replace this summary after each material change. Record the task ID, status, act
 ## PLT-003 kickoff reconciliation
 
 Remote main matches local baseline `1227c7bfe6b35af99e70b0e90a7e00a7d030745d`. PLT-002 PR/main CI were independently read as completed/success; see its task reconciliation. Owner approved Keycloak email verification/recovery with Mailpit only in local development and isolated CI. Production channel/provider remain undecided. UI-001 is deferred. Existing untracked owner task is retained. Earlier local-only restart statements are historical.
+
+## PLT-003 slice D completion record
+
+Slice D local acceptance and documentation are complete for review. The previously outstanding final frontend/component check and final guarded populated-baseline upgrade both returned exit 0. Final real Edge acceptance passed with byte-identical tracked spec, including browser-cookie expiry. The local slice D commit records acceptance/CI scripts, walkthrough and handoff; locate it by `test(PLT-003): finalize identity acceptance and handoff (slice D)` in Git history. The A–C implementation checkpoint above remains an observed source reference, not a claim that no later local commit exists. Linux container-browser acquisition, new remote CI and independent authorization review remain unverified/open; production messaging is undecided. No push, PR or deployment occurred.

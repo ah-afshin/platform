@@ -32,3 +32,7 @@ Vendor selection, account opening, server purchases, and live transactions requi
 ## PLT-001 implementation
 
 The owner authorized PLT-001 under the existing design. The local slice applies decisions 002, 003, 006, and 011 using Django LTS, DRF, PostgreSQL, Next.js with TypeScript and Tailwind, Docker Compose, and a Persian RTL page. [Local development](local-development.md) records the verified component versions and artifact sources. Docker Engine runs inside Ubuntu on WSL2 for this workstation. The local setup does not select production infrastructure or a deployment method.
+
+## PLT-003 local authorization
+
+[ADR 013](adr/013-local-public-identity.md) records the owner-approved local/isolated-CI email capture boundary and planned session separation. Production contact channel and provider remain undecided; the earlier PLT-003 contact deadline now applies before production use. Identity integration is not complete.

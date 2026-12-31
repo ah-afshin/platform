@@ -10,7 +10,7 @@ Public sessions must use a distinct cookie and database-backed namespace from Dj
 
 Canonical local issuer: `http://identity.localhost:8080/realms/platform`, with a Compose DNS alias and loopback-only Windows port. Windows OS DNS did not resolve identity.localhost; actual Windows Edge special-use resolution, WSL host probes with explicit loopback resolution and Compose API discovery passed. Do not disable issuer checking to work around networking. The Linux browser path uses host networking; its separate artifact/execution evidence is recorded in the task. HTTP and sslRequired=none apply only to this explicitly selected development overlay.
 
-The narrow same-origin auth/protected API proxy restricts trusted browser origin to `http://localhost:3033`, preserve CSRF checks and reject arbitrary return URLs. Public catalog reads remain anonymous with the existing empty DRF default authentication. Authlib validates the actual callback before Account creation. Public tokens are never sent to browser code.
+The narrow same-origin auth/protected API proxy restricts trusted browser origin to `http://localhost:3033`, preserve CSRF checks and reject arbitrary return URLs. Public catalog reads remain anonymous with the existing empty DRF default authentication. Authlib validates the actual callback before Account creation. Provider tokens are never sent to browser code.
 
 | Actor | Intended permission |
 |---|---|

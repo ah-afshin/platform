@@ -1,5 +1,7 @@
 # Local Development
 
+For optional PLT-003 accounts, see [local identity](local-identity.md). The core-only commands below do not start Keycloak or Mailpit.
+
 Ubuntu 24.04 on WSL2 or Linux x86_64 is the supported path for this slice. It needs Docker Engine, Compose, Buildx, curl, gpgv, and the Ubuntu archive keyring. Run commands from the repository root. Start a WSL shell with `wsl.exe -d Ubuntu-24.04 --cd /mnt/d/aha-temp/platform` from PowerShell, or run the explicitly prefixed equivalents below. This setup uses the verified Canonical Ubuntu Base archive, Ubuntu packages, the checksummed Node release, PyPI, and npm. It can build without Docker Hub. The Playwright image separately needs access to Playwright's browser CDN.
 
 | Runtime | Version and support |

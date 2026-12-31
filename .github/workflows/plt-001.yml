@@ -35,10 +35,23 @@ jobs:
           sh infrastructure/migration-upgrade.sh "$PROJECT-upgrade"
           sh infrastructure/catalog-smoke.sh "$PROJECT"
           sh infrastructure/smoke.sh "$PROJECT"
+      - name: Real isolated identity and populated catalog upgrade
+        run: |
+          {
+            printf 'IDENTITY_DB_PASSWORD=%s\n' "$(openssl rand -hex 32)"
+            printf 'IDENTITY_ADMIN_PASSWORD=%s\n' "$(openssl rand -hex 32)"
+            printf 'IDENTITY_CLIENT_SECRET=%s\n' "$(openssl rand -hex 32)"
+          } >> .env
+          sh infrastructure/identity-upgrade.sh plt003-ci-upgrade
+          sh infrastructure/identity-smoke.sh platform-ci-identity
       - name: Remove disposable CI project
         if: always()
         run: |
           if [ -f .env ]; then
             docker compose -p "$PROJECT" down --volumes
             docker compose -p "$PROJECT-upgrade" down --volumes
+            if grep -q '^IDENTITY_DB_PASSWORD=' .env; then
+              docker compose -p platform-ci-identity -f compose.yaml -f compose.identity.yaml down --volumes
+              docker compose -p plt003-ci-upgrade down --volumes
+            fi
           fi

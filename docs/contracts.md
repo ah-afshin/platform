@@ -24,7 +24,27 @@ One request-time selector includes only published offerings with published paren
 
 `GET /api/v1/offerings/` uses fixed pages of 20 and `{count, next, previous, results}`; next/previous are page numbers or null. `page` is a positive integer, with invalid input returning 400 and nonexistent pages returning 404. `GET /api/v1/courses/{slug}/` includes content and the same eligible offerings. Public writes return 405. Catalog errors have `code`, generic `message`, and generated `request_id`; health responses remain unchanged. The generated schema in `contracts/openapi/v1.yaml` defines message shapes.
 
-Instructor drafting is deferred to PLT-003/006: only within active TeachingAssignments, immediate revocation after reassignment, and separate staff publication approval. Session creation and scheduling permissions remain outside PLT-002.
+Instructor authoring remains deferred beyond PLT-003. PLT-003 grants only read access to active assigned offerings; scheduling, content editing and publication are excluded.
+
+## Implemented local identity boundary (PLT-003)
+
+This is an optional local/isolated-CI integration, not production messaging configuration. See [ADR 013](adr/013-local-public-identity.md) and [runbook](local-identity.md). Django `auth.User` remains an internal staff principal. Public Account has a UUID and a unique `(issuer, subject)`; email is replaceable verified contact data and never an identity-linking or privilege key.
+
+| Method | Private route | Result |
+|---|---|---|
+| GET | `/auth/login/` | Fixed callback authorization redirect with PKCE/state/nonce and Persian locale; unavailable provider returns 503 |
+| GET | `/auth/callback/` | Authlib-validated verified identity creates/resolves Account, rotates session and redirects to `/account`; invalid/replayed callback returns 401 |
+| POST | `/auth/logout/` | CSRF required; flush only public application session and redirect to `/account`; provider SSO remains |
+| GET | `/api/v1/me/` | Own `{id, email, csrf}` or 401 `{code, csrf}` for CSRF bootstrap |
+| POST | `/auth/invitations/accept/` | Form secret and CSRF; verified intended account, valid single-use invitation required; 401 absent session, 403 unavailable invitation |
+| GET | `/api/v1/teaching/` | `{results: [...]}` for own active assignments only; 401 absent/expired/suspended public session |
+| GET | `/api/v1/teaching/{offering_uuid}/` | Same envelope with one assigned item, or concealed 404 |
+
+These explicitly protected plain Django routes are documented separately from the unchanged public DRF schema/client. Teaching items expose only `id`, `title`, `instructor_label`, `starts_at`, `ends_at`; no roster, editing or purchase data. Account and teaching browser fetches are same-origin and no-store. All auth/protected responses are private/no-store. Unknown/missing and unauthorized teaching details share 404.
+
+Public cookies are `public_sessionid` / `public_csrftoken`, isolated from admin cookies, HttpOnly and SameSite=Lax. Secure is mandatory outside the explicit HTTP local identity mode. Database sessions expire after 30 minutes idle and 8 hours absolute. Every protected request checks Account activity; every teaching request rechecks eligibility and assignment. Disabling identity denies pre-existing public sessions. Provider revocation has no implemented backchannel and can lag until application expiry; logout deliberately leaves provider SSO.
+
+Accounts owns 72-hour single-use invitations and eligibility. Secrets use 32 random bytes and only digests persist. GET never accepts an invitation; intended email equality is exact against contact verified at login. Staff must be active and have explicit add/change invitation permissions. Assignments are owned by catalog, unique per account/offering, created/revoked only through its service with `catalog.change_teachingassignment`; the admin also enforces add permission for new rows. Labels do not confer rights. Successful mutations append audit rows; assignment events include target Account UUID, and rejected authorization logs omit email, secrets and provider material. Revoking an assignment blocks the next request while preserving learner access.
 
 ## Purchases and concurrency (future milestones)
 
