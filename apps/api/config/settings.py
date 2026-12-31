@@ -15,10 +15,12 @@ INSTALLED_APPS = [
     "rest_framework",
     "drf_spectacular",
     "modules.catalog",
+    "modules.accounts",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
+    "modules.accounts.middleware.PublicSessionBoundary",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -70,4 +72,28 @@ SPECTACULAR_SETTINGS = {
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "SCHEMA_PATH_PREFIX": "/api/v1",
+}
+
+# Explicit opt-in for local/isolated-CI identity only; production remains undecided.
+IDENTITY_ENABLED = os.environ.get("IDENTITY_MODE") == "local-ci"
+IDENTITY_ISSUER = "http://identity.localhost:8080/realms/platform"
+IDENTITY_ORIGIN = "http://localhost:3033"
+IDENTITY_CLIENT_SECRET = os.environ.get("IDENTITY_CLIENT_SECRET", "")
+if IDENTITY_ENABLED and not IDENTITY_CLIENT_SECRET:
+    raise ValueError("Local identity requires IDENTITY_CLIENT_SECRET")
+CSRF_TRUSTED_ORIGINS = [IDENTITY_ORIGIN] if IDENTITY_ENABLED else []
+# Capture only: never configure a relay or a production SMTP host here.
+EMAIL_BACKEND = (
+    "django.core.mail.backends.smtp.EmailBackend"
+    if IDENTITY_ENABLED
+    else "django.core.mail.backends.dummy.EmailBackend"
+)
+EMAIL_HOST = "mailpit"
+EMAIL_PORT = 1025
+EMAIL_TIMEOUT = 5
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "filters": {"auth_query": {"()": "modules.accounts.logging.RedactAuthQuery"}},
+    "loggers": {"django.server": {"filters": ["auth_query"]}},
 }
