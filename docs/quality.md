@@ -2,6 +2,8 @@
 
 Ready means observable outcomes, dependencies, scope, risk, and acceptance tests are specified. Done means evidence supports the criteria, the diff has been reviewed, documentation and status agree, and material limitations are visible. Merged, released, and verified in production are separate claims.
 
+Each implementation milestone also requires a concise English [walkthrough](templates/walkthrough.md) linked from its task and the [onboarding index](onboarding/README.md). Explain actual architecture, key source paths, request/data flow, decisions, execution, tests, debugging and safe exercises. Keep commands in the runbook and evidence in the task; link them instead of copying. Retrospective walkthroughs must identify the implementation revision they describe.
+
 | Level | Required checks | Evidence |
 |---|---|---|
 | Documentation | Relative links, agent entry files, status-to-task consistency, example fresh-model start | Checklist and result |

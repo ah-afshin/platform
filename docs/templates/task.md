@@ -7,3 +7,4 @@
 - Given / When / Then acceptance criteria and one negative case
 - Small steps, test method, rollback, and stop conditions
 - Actual evidence, limitations, reviewer, and next step
+- Educational walkthrough link, indexed in onboarding, checked against actual source

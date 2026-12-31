@@ -16,6 +16,8 @@ COPY apps/api/pyproject.toml apps/api/uv.lock ./
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev --python /usr/bin/python3
 COPY apps/api/ ./
+RUN DJANGO_SECRET_KEY=build-only POSTGRES_DB=unused POSTGRES_USER=unused POSTGRES_PASSWORD=unused \
+    uv run --no-sync python manage.py collectstatic --noinput
 
 CMD ["uv", "run", "--no-sync", "python", "manage.py", "runserver", "0.0.0.0:8000", "--noreload"]
 

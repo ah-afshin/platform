@@ -1,9 +1,12 @@
 .git
+.verification
 .codex
 .playwright-mcp
 **/.env
 **/.env.*
 **/node_modules
+**/.pnpm-store
+**/.vitest
 **/.next
 **/.venv
 **/__pycache__

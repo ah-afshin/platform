@@ -7,7 +7,7 @@
 3. Assign one agent to the change. For fixes, reproduce, establish a failing test, and apply the smallest fix. For new features, deliver one complete path with its failure boundary. Keep unrelated work in the backlog. Statuses are planned, ready, active, blocked, review, and done. For blocked items, identify the precise dependency and any independent work remaining.
 4. Review the Git diff, including new files, settings, dependencies, migrations, API, and documentation. Run focused tests followed by the suite appropriate to the risk. Identify pre-existing failures with baseline evidence and report limitations. Passing claims require valid checks.
 5. For independent review, start with the acceptance criteria and diff. Report each finding with severity, path, impact, reproduction, and suggested fix. Label a repeat review by the same model as self-review. Before release, high-risk changes require owner review or an authorized independent reviewer.
-6. Update the task sheet, status, decisions, and affected contracts. At an interim stop, record the restart instruction and last reliable result. Summarize evidence and omit chain of thought, long transcripts, and sensitive information.
+6. Update the task sheet, status, decisions, affected contracts and milestone walkthrough. Link the walkthrough from the task and onboarding index; use [the template](templates/walkthrough.md). At an interim stop, record the restart instruction and last reliable result. Summarize evidence and omit chain of thought, long transcripts, and sensitive information.
 
 ## Git and coordination
 

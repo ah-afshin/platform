@@ -7,6 +7,7 @@ const use = {
 
 export default defineConfig({
   testDir: "./tests",
+  testMatch: "**/*.spec.ts",
   reporter: "line",
   use:
     process.env.PLAYWRIGHT_CHANNEL === "msedge"

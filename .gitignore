@@ -5,6 +5,9 @@
 .env.*
 !.env.example
 node_modules/
+.pnpm-store/
+.vitest/
+.verification/
 .next/
 .venv/
 __pycache__/

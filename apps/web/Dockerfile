@@ -1,4 +1,4 @@
-FROM platform-local/ubuntu-base:24.04.5 AS web
+FROM platform-local/ubuntu-base:24.04.5 AS web-tools
 
 RUN apt-get update -o Acquire::Languages=none \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates curl xz-utils \
@@ -10,10 +10,13 @@ RUN apt-get update -o Acquire::Languages=none \
     && npm install --global --ignore-scripts pnpm@11.24.0
 
 ENV NEXT_TELEMETRY_DISABLED=1
-WORKDIR /app
+WORKDIR /repo/apps/web
 COPY apps/web/package.json apps/web/pnpm-lock.yaml ./
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
-    pnpm install --frozen-lockfile --ignore-scripts --network-concurrency=8 --fetch-timeout=600000
+    pnpm install --frozen-lockfile --ignore-scripts --store-dir=/root/.local/share/pnpm/store --network-concurrency=8 --fetch-timeout=600000
+FROM web-tools AS web
+COPY packages/api-client/ /repo/packages/api-client/
+COPY contracts/openapi/ /repo/contracts/openapi/
 COPY apps/web/ ./
 RUN pnpm build
 

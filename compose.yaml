@@ -61,6 +61,12 @@ services:
       interval: 3s
       timeout: 5s
       retries: 20
+  contract-client:
+    profiles: [smoke]
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: web-tools
   browser:
     profiles: [smoke]
     network_mode: service:web

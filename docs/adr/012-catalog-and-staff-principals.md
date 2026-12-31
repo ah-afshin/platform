@@ -1,0 +1,11 @@
+# ADR 012: Catalog publication and isolated staff principals
+
+Status: adopted for owner-authorized PLT-002, 2026-12-31.
+
+Use the built-in Django `auth.User` for internal staff administration only, explicitly set before applying auth migrations. No public login, registration or student passwords are introduced. Keep future `accounts.Account` UUIDs and unique `(issuer, subject)` identities separate; do not link by email. Swapping `AUTH_USER_MODEL` after migrations is not the planned integration path. Keycloak integration must decide how staff SSO maps to these internal principals without changing catalog ownership or public identifiers.
+
+Catalog owns Course and Offering UUIDs, text content, schedules, whole IRR prices and publication. Instructor labels are public display text, never a principal or permission. Future TeachingAssignment belongs to catalog and references domain accounts. Only active staff with model add/change permission can write through catalog services. The separate `publish_course` or `publish_offering` permission is required when creating published content or editing any previously published record, including withdrawal. Admin bulk actions and deletion are disabled. Services lock existing rows, validate and append an audit event in the same transaction. Audit actor labels are staff identifiers stored as text, with no catalog foreign key to staff users; the general audit module remains future work.
+
+Published offerings require published parents and complete text. Database constraints enforce state, positive capacity/price and deadline < start < end. Public selectors share one request-time UTC cutoff and require both publication states and an open deadline. No API/web data caching. Historical rows cannot be deleted in admin; FK protection prevents removal of referenced courses. Record IDs and course slugs remain stable after creation. Module-owned writes must use services; direct SQL/QuerySet updates are reserved for migrations and tests.
+
+Alternatives: a custom public user now would prematurely implement PLT-003; swapping Django users later would risk migration dependencies. Public instructor accounts and session scheduling are excluded. Rollback preserves additive tables and uses the previous compatible application; do not reverse migrations containing authored data.
