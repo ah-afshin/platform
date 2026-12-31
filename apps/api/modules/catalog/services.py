@@ -1,13 +1,36 @@
 from typing import TypeVar
+from uuid import UUID
 
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.db import transaction
 
-from modules.catalog.models import CatalogEvent, Course, Offering, State
+from modules.accounts.interfaces import authorize_staff, instructor_eligible
+from modules.catalog.models import CatalogEvent, Course, Offering, State, TeachingAssignment
 from modules.catalog.policies import authorize_write
 
 CatalogObject = TypeVar("CatalogObject", Course, Offering)
+
+
+@transaction.atomic
+def set_teaching_assignment(
+    *, actor: User, account_id: UUID, offering_id: UUID, active: bool
+) -> TeachingAssignment:
+    authorize_staff(actor, "catalog.change_teachingassignment", target=str(offering_id))
+    offering = Offering.objects.select_for_update().get(pk=offering_id)
+    if active and not instructor_eligible(account_id):
+        raise ValidationError("Active eligible instructor required.")
+    assignment, _ = TeachingAssignment.objects.update_or_create(
+        account_id=account_id, offering=offering, defaults={"is_active": active}
+    )
+    CatalogEvent.objects.create(
+        actor=f"staff:{actor.pk}",
+        action="assign" if active else "revoke_assignment",
+        object_type="offering",
+        object_id=offering.pk,
+        target_account=account_id,
+    )
+    return assignment
 
 
 @transaction.atomic

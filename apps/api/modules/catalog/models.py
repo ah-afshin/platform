@@ -6,6 +6,17 @@ from django.db import models
 from django.db.models import F, Q
 
 
+class TeachingAssignment(models.Model):
+    account = models.ForeignKey("accounts.Account", on_delete=models.PROTECT)
+    offering = models.ForeignKey("Offering", on_delete=models.PROTECT)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["account", "offering"], name="teaching_assignment_unique")
+        ]
+
+
 class State(models.TextChoices):
     DRAFT = "draft", "Draft"
     PUBLISHED = "published", "Published"
@@ -86,4 +97,5 @@ class CatalogEvent(models.Model):
     action = models.CharField(max_length=40)
     object_type = models.CharField(max_length=20)
     object_id = models.UUIDField()
+    target_account = models.UUIDField(null=True, editable=False)
     occurred_at = models.DateTimeField(auto_now_add=True)
