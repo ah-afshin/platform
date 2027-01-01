@@ -46,6 +46,8 @@ Public cookies are `public_sessionid` / `public_csrftoken`, isolated from admin 
 
 Accounts owns 72-hour single-use invitations and eligibility. Secrets use 32 random bytes and only digests persist. GET never accepts an invitation; intended email equality is exact against contact verified at login. Staff must be active and have explicit add/change invitation permissions. Assignments are owned by catalog, unique per account/offering, created/revoked only through its service with `catalog.change_teachingassignment`; the admin also enforces add permission for new rows. Labels do not confer rights. Successful mutations append audit rows; assignment events include target Account UUID, and rejected authorization logs omit email, secrets and provider material. Revoking an assignment blocks the next request while preserving learner access.
 
+Staff Account status changes use an accounts-owned, permission-checked transaction that locks a fresh row and writes only `is_active`; concurrent verified-contact and eligibility updates must survive stale admin forms. The status change and its audit event roll back together. Invitation acceptance locks the digest row before testing cancellation, consumption, recipient and expiry using a fresh post-lock timestamp; the same timestamp becomes `accepted_at`. Waiting for a row lock does not extend invitation validity.
+
 ## Purchases and concurrency (future milestones)
 
 1. Read the price from the server. Snapshot the integer amount in rials, currency IRR, cancellation policy version, and instructor share. Represent the amount in JSON as a string of decimal digits. Convert to tomans only with an explicit unit and without hidden rounding at the UI or PSP boundary. Treat browser-supplied amounts as untrusted.
