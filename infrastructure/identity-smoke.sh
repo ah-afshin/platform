@@ -5,11 +5,13 @@ project=${1:?Supply a dedicated PLT-003 project name}
 case "$project" in plt003-*|platform-ci-identity) ;; *) echo 'Use a dedicated identity test project' >&2; exit 2;; esac
 export WEB_PORT=3033 API_PORT=8033
 compose() {
-    if [ -n "${IDENTITY_COMPOSE_OVERRIDE:-}" ]; then
-        docker compose -p "$project" -f compose.yaml -f compose.identity.yaml -f "$IDENTITY_COMPOSE_OVERRIDE" "$@"
-    else
-        docker compose -p "$project" -f compose.yaml -f compose.identity.yaml "$@"
+    if [ -n "${BROWSER_COMPOSE_OVERRIDE:-}" ]; then
+        set -- -f "$BROWSER_COMPOSE_OVERRIDE" "$@"
     fi
+    if [ -n "${IDENTITY_COMPOSE_OVERRIDE:-}" ]; then
+        set -- -f "$IDENTITY_COMPOSE_OVERRIDE" "$@"
+    fi
+    docker compose -p "$project" -f compose.yaml -f compose.identity.yaml "$@"
 }
 if [ "${IDENTITY_BUILD:-1}" = 1 ]; then compose build db identity-db api web; fi
 compose up -d --wait --wait-timeout 180 db identity-db keycloak mailpit

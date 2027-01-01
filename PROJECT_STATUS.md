@@ -2,12 +2,12 @@
 
 | Item | Status |
 |---|---|
-| Stage | PLT-003 changes required: two independent P2 findings; Linux browser investigation and new remote CI pending |
-| Observation | 2026-12-31 (Asia/Tehran), Windows x64 / Ubuntu 24.04 WSL, `D:\aha-temp\platform`, branch `codex/PLT-003-identity-accounts`, implementation checkpoint `e23269b`, from merged main `1227c7b` |
+| Stage | PLT-003 changes required: two independent P2 findings; Linux acceptance passed; new remote CI pending |
+| Observation | 2027-01-01 (Asia/Tehran), Windows x64 / Ubuntu 24.04 WSL, `D:\aha-temp\platform`, branch `codex/PLT-003-identity-accounts`, application checkpoint `977a93f`, independent review `24917e4`, from merged main `1227c7b` |
 | Software | Persian status/catalog/account/teaching pages, Django/DRF public APIs, isolated public sessions, staff invitations and TeachingAssignment, optional real local Keycloak/Mailpit, PostgreSQL and generated contracts. PLT-001 remote CI passed; PLT-002 PR and main CI independently verified successful |
 | Current decisions | [Decision log](docs/decisions.md) |
 | Current work | [PLT-003](docs/tasks/PLT-003.md), branch `codex/PLT-003-identity-accounts`, baseline `1227c7b` |
-| Next application task | Review PLT-003 local commits; obtain missing Linux/remote CI evidence and independent authorization review before release. UI-001 deferred; no push, PR, deployment or PLT-004 |
+| Next application task | Address the two documented P2 races in an authorized implementation follow-up and obtain independent re-review; remote CI is still unrun. UI-001 deferred; no push, PR, deployment or PLT-004 |
 | Workstation evidence | [Environment audit](docs/development-environment.md), [toolchain](docs/toolchain.md), [agent setup](docs/agent-setup.md), and [MCP verification](docs/mcp-servers.md) |
 
 The two historical source attachments are referenced in [sources](docs/sources.md), and were absent from the baseline clone. An early cloud prototype was separate from this repository. Its test results and implicit decisions are excluded from the project baseline. Import requires a specific owner request and independent review.
@@ -18,7 +18,7 @@ Local identity/accounts and scoped teaching are implemented. Real Windows Edge a
 
 Use [task evidence](docs/tasks/PLT-003.md), [walkthrough](docs/walkthroughs/PLT-003.md), [runbook](docs/local-identity.md), [self-review](docs/reviews/PLT-003.md) and [handoff](docs/handoffs/PLT-003.md), not historical session summaries. Local commits separate environment, backend, teaching UI/authorization and acceptance/handoff. Production contact/provider remain undecided. No staff SSO, public staff principals, purchases, theme migration or PLT-004 was added.
 
-Linux browser image acquisition was attempted again and failed downloading Headless Shell 161.0.8219.4 / revision 1260. That container path remains locally unverified; the workflow is configured but new remote CI is not run because publication is not authorized. A separate independent agent review on 2027-01-01 confirmed two P2 races: stale staff status saves overwrite contact/eligibility, and invitation lock waits can cross expiry. Both are open and block security approval; see docs/reviews/PLT-003-independent.md. Real identity is not claimed from mock tests.
+The direct Chromium download was confirmed to redirect to Google Storage and return403. A verified, exact-version official Microsoft Playwright image now supplies the Linux browsers. Real Linux identity acceptance, canonical issuer/callback routing, catalog tests and the original health outage/recovery assertions passed. The workflow is configured but new remote CI is not run because publication is not authorized. A separate independent agent review on 2027-01-01 confirmed two P2 races: stale staff status saves overwrite contact/eligibility, and invitation lock waits can cross expiry. Both are open and block security approval; see the [independent review](docs/reviews/PLT-003-independent.md). Real identity is not claimed from mock tests.
 
 The accepted synthetic stack is `plt003-identity-utf8` on 3033/8033, Keycloak 8080 and Mailpit 8125. Keep its original restricted external secrets and volumes. The core-only regression stack is `plt003-regression` on 3035/8035. All PLT-002 stacks were preserved. See handoff for exact local overrides and restart constraints. Next safe step is review and outstanding platform verification, not PLT-004.
 
@@ -78,3 +78,7 @@ Remote main matches local baseline `1227c7bfe6b35af99e70b0e90a7e00a7d030745d`. P
 ## PLT-003 slice D completion record
 
 Slice D local acceptance and documentation are complete for review. The previously outstanding final frontend/component check and final guarded populated-baseline upgrade both returned exit 0. Final real Edge acceptance passed with byte-identical tracked spec, including browser-cookie expiry. The local slice D commit records acceptance/CI scripts, walkthrough and handoff; locate it by `test(PLT-003): finalize identity acceptance and handoff (slice D)` in Git history. The A–C implementation checkpoint above remains an observed source reference, not a claim that no later local commit exists. Linux container-browser acquisition, new remote CI and independent authorization review remain unverified/open; production messaging is undecided. No push, PR or deployment occurred.
+
+## Current Linux/security follow-up, 2027-01-01
+
+Linux browser acquisition and actual container execution are now verified via the official exact-version MCR image. Final Linux real identity acceptance passed in8.9s plus actual provider outage/restart; catalog8cases passed, and the unchanged health3phases passed after correcting per-API local DNS retry bounds. The final cache gate accepts valid pinned content and rejects a corrupt manifest under optimized Python. The separate independent review is completed, not approved: two P2 authorization/data races are still open; a follow-up static review of the infrastructure delta found no additional P1/P2. No authorization source fixes were included. New remote CI remains unrun; no push, PR or deployment occurred.

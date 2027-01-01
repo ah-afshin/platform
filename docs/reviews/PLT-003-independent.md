@@ -41,3 +41,9 @@ The reviewer inspected public/staff cookie and principal isolation, Authlib call
 No source or repository file was changed by the reviewer, and no push, PR or deployment occurred. The implementing agent's concurrent changes were restricted to browser-image acquisition. The reviewer did not independently rerun real browser/OIDC flows, remote CI, production delivery or backchannel logout. Provider SSO survival after local logout remains an adopted decision, not a newly discovered defect. Linux browser evidence belongs to the root investigation and is recorded separately in the task.
 
 The first reviewer attempt was interrupted by a service usage limit; it resumed after the stated retry time and completed both reproductions and this final finding set. That interruption is not presented as a completed review or as additional review coverage.
+
+## Independent infrastructure-delta follow-up
+
+The same separate reviewer completed a read-only static review of the subsequent browser/network delta (`apps/web/Dockerfile`, `compose.yaml`, `infrastructure/import-browser-image.sh`, `infrastructure/identity-smoke.sh`). No additional P1/P2 was found in the pinned MCR source, cache integrity gate, quoted override argument construction or API-only DNS retry bounds. Local override files/tags remain trusted developer inputs; their provenance comes from verified import, not an independent pin on the generated tag. The faster local DNS failure policy is an explicit operational trade-off, not a production resolver design.
+
+A low-priority wording issue was corrected in the runbook: the build guard checks the package against1.66.1, while matching browser provenance comes from the pinned default image or verified override. It does not inspect arbitrary image build-arg overrides. This follow-up did not independently rerun root's browser tests or alter source/active services. Both original P2 remain open and the changes-required disposition is unchanged.
