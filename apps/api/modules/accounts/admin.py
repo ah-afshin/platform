@@ -11,7 +11,7 @@ from django.forms import ModelForm
 from django.http import HttpRequest
 
 from modules.accounts.models import Account, AccountEvent, Invitation
-from modules.accounts.services import cancel_invitation, issue_invitation
+from modules.accounts.services import cancel_invitation, issue_invitation, set_account_status
 
 
 @admin.register(Invitation)
@@ -61,10 +61,9 @@ class AccountAdmin(admin.ModelAdmin):  # type: ignore[type-arg]
         return False
 
     def save_model(self, request: HttpRequest, obj: Any, form: ModelForm[Any], change: bool) -> None:
-        super().save_model(request, obj, form, change)
-        AccountEvent.objects.create(
-            actor=f"staff:{request.user.pk}", action="account_status", object_id=obj.pk
-        )
+        assert isinstance(request.user, User)
+        saved = set_account_status(actor=request.user, account_id=obj.pk, is_active=obj.is_active)
+        obj.__dict__.update(saved.__dict__)
 
 
 @admin.register(AccountEvent)

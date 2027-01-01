@@ -1,6 +1,7 @@
 import hashlib
 import secrets
 from datetime import timedelta
+from uuid import UUID
 
 from django.contrib.auth.models import User
 from django.core.exceptions import PermissionDenied
@@ -39,6 +40,17 @@ def authorize_staff(actor: User, permission: str, *, target: str = "new-resource
 
 
 @transaction.atomic
+def set_account_status(*, actor: User, account_id: UUID, is_active: bool) -> Account:
+    authorize_staff(actor, "accounts.change_account", target=str(account_id))
+    account = Account.objects.select_for_update().get(pk=account_id)
+    # Status edits must not persist a stale form's contact or eligibility fields.
+    account.is_active = is_active
+    account.save(update_fields=["is_active"])
+    AccountEvent.objects.create(actor=f"staff:{actor.pk}", action="account_status", object_id=account.pk)
+    return account
+
+
+@transaction.atomic
 def issue_invitation(*, actor: User, email: str) -> tuple[Invitation, str]:
     authorize_staff(actor, "accounts.add_invitation")
     validate_email(email)
@@ -70,22 +82,27 @@ def accept_invitation(*, account_id: str, secret: str) -> None:
     account = Account.objects.select_for_update().get(pk=account_id)
     invitation = (
         Invitation.objects.select_for_update()
-        .filter(
-            digest=hashlib.sha256(secret.encode()).hexdigest(),
-            cancelled=False,
-            accepted_at__isnull=True,
-            expires_at__gt=timezone.now(),
-        )
+        .filter(digest=hashlib.sha256(secret.encode()).hexdigest())
         .first()
     )
-    if not account.is_active or invitation is None or invitation.email != account.email:
+    # Lock acquisition may wait past expiry; evaluate eligibility on the fresh
+    # locked row and use this same decision timestamp for accepted_at.
+    now = timezone.now()
+    if (
+        not account.is_active
+        or invitation is None
+        or invitation.cancelled
+        or invitation.accepted_at is not None
+        or invitation.expires_at <= now
+        or invitation.email != account.email
+    ):
         authorization_denied(
             actor=f"account:{account.pk}",
             action="accept_invitation",
             target=str(invitation.pk) if invitation else str(account.pk),
         )
         raise PermissionDenied("Invitation unavailable.")
-    invitation.accepted_at = timezone.now()
+    invitation.accepted_at = now
     invitation.save(update_fields=["accepted_at"])
     account.instructor_eligible = True
     account.save(update_fields=["instructor_eligible"])
