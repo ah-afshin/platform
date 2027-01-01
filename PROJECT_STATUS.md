@@ -2,7 +2,7 @@
 
 | Item | Status |
 |---|---|
-| Stage | PLT-003 local implementation in review; Linux browser and new remote CI pending |
+| Stage | PLT-003 changes required: two independent P2 findings; Linux browser investigation and new remote CI pending |
 | Observation | 2026-12-31 (Asia/Tehran), Windows x64 / Ubuntu 24.04 WSL, `D:\aha-temp\platform`, branch `codex/PLT-003-identity-accounts`, implementation checkpoint `e23269b`, from merged main `1227c7b` |
 | Software | Persian status/catalog/account/teaching pages, Django/DRF public APIs, isolated public sessions, staff invitations and TeachingAssignment, optional real local Keycloak/Mailpit, PostgreSQL and generated contracts. PLT-001 remote CI passed; PLT-002 PR and main CI independently verified successful |
 | Current decisions | [Decision log](docs/decisions.md) |
@@ -18,7 +18,7 @@ Local identity/accounts and scoped teaching are implemented. Real Windows Edge a
 
 Use [task evidence](docs/tasks/PLT-003.md), [walkthrough](docs/walkthroughs/PLT-003.md), [runbook](docs/local-identity.md), [self-review](docs/reviews/PLT-003.md) and [handoff](docs/handoffs/PLT-003.md), not historical session summaries. Local commits separate environment, backend, teaching UI/authorization and acceptance/handoff. Production contact/provider remain undecided. No staff SSO, public staff principals, purchases, theme migration or PLT-004 was added.
 
-Linux browser image acquisition was attempted again and failed downloading Headless Shell 161.0.8219.4 / revision 1260. That container path remains locally unverified; the workflow is configured but new remote CI is not run because publication is not authorized. Only self-review was performed; independent authorization review remains a release gate. Real identity is not claimed from mock tests.
+Linux browser image acquisition was attempted again and failed downloading Headless Shell 161.0.8219.4 / revision 1260. That container path remains locally unverified; the workflow is configured but new remote CI is not run because publication is not authorized. A separate independent agent review on 2027-01-01 confirmed two P2 races: stale staff status saves overwrite contact/eligibility, and invitation lock waits can cross expiry. Both are open and block security approval; see docs/reviews/PLT-003-independent.md. Real identity is not claimed from mock tests.
 
 The accepted synthetic stack is `plt003-identity-utf8` on 3033/8033, Keycloak 8080 and Mailpit 8125. Keep its original restricted external secrets and volumes. The core-only regression stack is `plt003-regression` on 3035/8035. All PLT-002 stacks were preserved. See handoff for exact local overrides and restart constraints. Next safe step is review and outstanding platform verification, not PLT-004.
 
