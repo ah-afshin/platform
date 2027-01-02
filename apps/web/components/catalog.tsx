@@ -23,6 +23,9 @@ export function CatalogNav() {
       <Link href="/" prefetch={false}>
         وضعیت سامانه
       </Link>
+      <Link href="/account" prefetch={false}>
+        حساب کاربری
+      </Link>
     </nav>
   );
 }

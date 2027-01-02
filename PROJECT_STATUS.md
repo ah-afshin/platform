@@ -2,17 +2,29 @@
 
 | Item | Status |
 |---|---|
-| Stage | PLT-002 local acceptance complete; owner review and remote CI pending |
-| Observation | 2026-12-31 (Asia/Tehran), Windows x64 / Ubuntu 24.04 WSL, `D:\aha-temp\platform`, branch `codex/PLT-002-course-catalog`, code checkpoint `9ec82a0`, from main `89cdb62` |
-| Software | Persian status and catalog pages, Django/DRF health and read catalog APIs, PostgreSQL, staff admin, generated OpenAPI/TypeScript and extended shared CI path. PLT-001 remote CI passed; PLT-002 remote CI is unverified |
+| Stage | PLT-003 local implementation and corrective review complete; real Linux identity/outage recheck passed; new remote CI pending |
+| Observation | 2027-01-02 (Asia/Tehran), Windows x64 / Ubuntu 24.04 WSL, `D:\aha-temp\platform`, branch `codex/PLT-003-identity-accounts`, corrective application checkpoint `57a9592`, from merged main `1227c7b` |
+| Software | Persian status/catalog/account/teaching pages, Django/DRF public APIs, isolated public sessions, staff invitations and TeachingAssignment, optional real local Keycloak/Mailpit, PostgreSQL and generated contracts. PLT-001 remote CI passed; PLT-002 PR and main CI independently verified successful |
 | Current decisions | [Decision log](docs/decisions.md) |
-| Current work | [PLT-002](docs/tasks/PLT-002.md) ready for owner review, with [self-review](docs/reviews/PLT-002.md) and [session handoff / PR draft](docs/handoffs/PLT-002.md). The owner-provided task was preserved and included |
-| Next application task | Review PLT-002; obtain publication authorization before push/PR. Do not begin PLT-003 without its task and owner approval |
+| Current work | [PLT-003](docs/tasks/PLT-003.md), branch `codex/PLT-003-identity-accounts`, baseline `1227c7b` |
+| Next application task | Owner review of local commits, then separately authorized remote CI/publication. UI-001 deferred; no push, PR, deployment or PLT-004 |
 | Workstation evidence | [Environment audit](docs/development-environment.md), [toolchain](docs/toolchain.md), [agent setup](docs/agent-setup.md), and [MCP verification](docs/mcp-servers.md) |
 
 The two historical source attachments are referenced in [sources](docs/sources.md), and were absent from the baseline clone. An early cloud prototype was separate from this repository. Its test results and implicit decisions are excluded from the project baseline. Import requires a specific owner request and independent review.
 
-## Current restart point: PLT-002
+## Current restart point: PLT-003
+
+Local identity/accounts and scoped teaching are implemented. Real Windows Edge against WSL services passed verified registration, captured recovery, stable UUID, cookie isolation, local logout/SSO, two instructor invitations/assignments, cross-offering denial, immediate revocation and suspension. The shared check passed 41 PostgreSQL tests (including independent-connection races), six component tests, strict types/lint, migration drift and generated-contract checks. A populated PLT-002 baseline upgrade preserved staff, authored catalog IDs/content and publication history. Core-only catalog/health browser and outage checks passed unchanged.
+
+Use [task evidence](docs/tasks/PLT-003.md), [walkthrough](docs/walkthroughs/PLT-003.md), [runbook](docs/local-identity.md), [self-review](docs/reviews/PLT-003.md) and [handoff](docs/handoffs/PLT-003.md), not historical session summaries. Local commits separate environment, backend, teaching UI/authorization and acceptance/handoff. Production contact/provider remain undecided. No staff SSO, public staff principals, purchases, theme migration or PLT-004 was added.
+
+The direct Chromium download was confirmed to redirect to Google Storage and return403. A verified, exact-version official Microsoft Playwright image now supplies the Linux browsers. Real Linux identity acceptance, canonical issuer/callback routing, catalog tests and the original health outage/recovery assertions passed. The workflow is configured but new remote CI is not run because publication is not authorized. Both independently reproduced P2 races are fixed in `57a9592`: staff status changes preserve concurrent contact/eligibility, and invitations recheck expiry after acquiring the lock. Both regressions first failed against the old code; the corrected full check passed **46 PostgreSQL tests**, six component tests, strict mypy (49 source files), lint/format and schema drift checks. A separate read-only re-review passed **20 focused PostgreSQL tests** and closed both findings; see the [independent review](docs/reviews/PLT-003-independent.md). Real identity is not claimed from mock tests.
+
+A fresh Linux browser rerun exposed a test ordering race around artificial cookie expiry: `waitForURL` could finish on the unchanged account URL before the SSO round trip and session-renewing page requests finished. Waiting for the final teaching response before expiring the cookie preserves the 401 and stable-UUID assertions. Test correction `df3a12a` passed the diagnostic scenario in14.9s and the final rebuilt-image scenario in14.8s. The full identity smoke exited0, including actual Keycloak outage, fail-closed login, preserved public catalog/liveness and restart discovery. The final image also passed `pnpm check` and the production build. Independent read-only review found no new P1/P2 or weakened assertions in that test delta. No application auth behavior or visual theme changed for it.
+
+The accepted synthetic stack is `plt003-identity-utf8` on 3033/8033, Keycloak 8080 and Mailpit 8125. Keep its original restricted external secrets and volumes. The Linux core-only regression stack is `plt003-linux-regression` on3037/8037; the earlier Edge stack `plt003-regression` on3035/8035 is preserved. All PLT-002 stacks were preserved. See handoff for exact local overrides and restart constraints. No known local P1/P2 or Linux artifact blocker remains. Remote CI and production decisions remain outstanding; PLT-004 has not started.
+
+## Historical local restart point: PLT-002
 
 Three local implementation commits: `32443a1` (A), `1a6ae8e` (B), `9ec82a0` (C). Final evidence below is for the source committed at `9ec82a0`; the completion record is a subsequent documentation-only change. No push, PR publication, merge or deployment occurred for PLT-002.
 
@@ -60,3 +72,15 @@ On 2026-12-21, the owner-authorized scaffold at `acd67ba` added `apps/api`, `app
 Read-only GitHub API inspection confirmed PR #1 merged on 2026-12-22 at `89cdb6228609e13c788f74f52d8c2158550bfba4`. [PR CI](https://github.com/ah-afshin/platform/actions/runs/51120459076) at `ad97ba5` and [main CI](https://github.com/ah-afshin/platform/actions/runs/51157288606) at `89cdb62` both report `completed/success`. Remote main was independently checked with `git ls-remote`. Earlier checkpoints above describe historical observations, including the Chromium failure; they are not current blockers. No deployment is claimed. The isolated PLT-001 reproduction and PLT-002 evidence are tracked in the task sheets.
 
 Replace this summary after each material change. Record the task ID, status, actual date, branch, verifiable baseline, changed paths, checks run and skipped, blockers, residual risk, and one next step. Keep long history in Git and task sheets. Use observed commit IDs.
+
+## PLT-003 kickoff reconciliation
+
+Remote main matches local baseline `1227c7bfe6b35af99e70b0e90a7e00a7d030745d`. PLT-002 PR/main CI were independently read as completed/success; see its task reconciliation. Owner approved Keycloak email verification/recovery with Mailpit only in local development and isolated CI. Production channel/provider remain undecided. UI-001 is deferred. Existing untracked owner task is retained. Earlier local-only restart statements are historical.
+
+## PLT-003 slice D completion record
+
+Slice D local acceptance and documentation are complete for review. The previously outstanding final frontend/component check and final guarded populated-baseline upgrade both returned exit 0. Final real Edge acceptance passed with byte-identical tracked spec, including browser-cookie expiry. The local slice D commit records acceptance/CI scripts, walkthrough and handoff; locate it by `test(PLT-003): finalize identity acceptance and handoff (slice D)` in Git history. The A–C implementation checkpoint above remains an observed source reference, not a claim that no later local commit exists. Linux container-browser acquisition, new remote CI and independent authorization review remain unverified/open; production messaging is undecided. No push, PR or deployment occurred.
+
+## Current Linux/security follow-up, 2027-01-01
+
+Linux browser acquisition and actual container execution are now verified via the official exact-version MCR image. Final Linux real identity acceptance passed in8.9s plus actual provider outage/restart; catalog8cases passed, and the unchanged health3phases passed after correcting per-API local DNS retry bounds. The final cache gate accepts valid pinned content and rejects a corrupt manifest under optimized Python. The separate independent review is completed, not approved: two P2 authorization/data races are still open; a follow-up static review of the infrastructure delta found no additional P1/P2. No authorization source fixes were included. New remote CI remains unrun; no push, PR or deployment occurred.

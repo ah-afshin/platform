@@ -29,6 +29,9 @@ services:
       db:
         condition: service_started
     networks: [default, data]
+    # Bound resolver stalls as well as libpq's connect timeout in local outage
+    # checks; a removed Compose DB name must fail before the web's 3.5s budget.
+    dns_opt: ["timeout:1", "attempts:1"]
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
     healthcheck:

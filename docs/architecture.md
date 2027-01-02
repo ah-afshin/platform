@@ -25,8 +25,7 @@ The web app and API share a public origin. Route `/api/v1/`, `/auth/`, and the i
 
 ## Future repository layout
 
-Implemented through PLT-002: `apps/api/modules/catalog` owns course/offering persistence, staff publication, selectors and read API. `contracts/openapi` and `packages/api-client` contain generated schema/types and a typed source client; Docker preserves their relative directory layout. Django staff admin is isolated from future domain accounts ([ADR 012](adr/012-catalog-and-staff-principals.md)). Web serves the PLT-001 status page and Persian catalog routes. Keycloak, the other business modules and deployment services in the target diagram are not yet implemented. See the [walkthroughs](onboarding/README.md).
-
+Implemented through PLT-003 locally: `apps/api/modules/accounts` owns public identity, isolated sessions, invitation and eligibility; catalog owns TeachingAssignment and current object authorization. `auth.User` and staff admin remain separate (ADR 012). Optional `compose.identity.yaml` adds pinned Keycloak, a private identity database and Mailpit; the default core stack still runs independently. Next.js proxies only explicitly named auth/profile/teaching paths and serves the Persian account/read-only teaching UI with existing tokens. The public catalog and generated schema/client stay unchanged. Production contact/provider, payments, classroom and deployment services in the target diagram remain future work. See the [walkthroughs](onboarding/README.md) and [local identity](local-identity.md).
 ~~~text
 apps/web/                 public, student, teaching, staff UI
 apps/api/config/          settings, urls, worker configuration

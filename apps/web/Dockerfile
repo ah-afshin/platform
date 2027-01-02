@@ -1,3 +1,4 @@
+ARG PLAYWRIGHT_BROWSER_IMAGE=mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
 FROM platform-local/ubuntu-base:24.04.5 AS web-tools
 
 RUN apt-get update -o Acquire::Languages=none \
@@ -22,7 +23,13 @@ RUN pnpm build
 
 CMD ["pnpm", "start"]
 
-FROM web AS browser
-RUN PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=120000 pnpm exec playwright install --with-deps --only-shell chromium \
-    && rm -rf /var/lib/apt/lists/*
+FROM ${PLAYWRIGHT_BROWSER_IMAGE} AS browser
+# Official image supplies the matching browsers and native libraries. Keep the
+# project's checksummed Node/pnpm and locked test dependencies from our build.
+COPY --from=web-tools /usr/local/ /usr/local/
+COPY --from=web /repo/ /repo/
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+    NEXT_TELEMETRY_DISABLED=1
+WORKDIR /repo/apps/web
+RUN node -e "if (require('@playwright/test/package.json').version !== '1.66.1') throw Error('Update the pinned Playwright image and package together')"
 CMD ["pnpm", "test:e2e"]

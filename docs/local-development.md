@@ -1,6 +1,8 @@
 # Local Development
 
-Ubuntu 24.04 on WSL2 or Linux x86_64 is the supported path for this slice. It needs Docker Engine, Compose, Buildx, curl, gpgv, and the Ubuntu archive keyring. Run commands from the repository root. Start a WSL shell with `wsl.exe -d Ubuntu-24.04 --cd /mnt/d/aha-temp/platform` from PowerShell, or run the explicitly prefixed equivalents below. This setup uses the verified Canonical Ubuntu Base archive, Ubuntu packages, the checksummed Node release, PyPI, and npm. It can build without Docker Hub. The Playwright image separately needs access to Playwright's browser CDN.
+For optional PLT-003 accounts, see [local identity](local-identity.md). The core-only commands below do not start Keycloak or Mailpit.
+
+Ubuntu 24.04 on WSL2 or Linux x86_64 is the supported path for this slice. It needs Docker Engine, Compose, Buildx, curl, gpgv, and the Ubuntu archive keyring. Run commands from the repository root. Start a WSL shell with `wsl.exe -d Ubuntu-24.04 --cd /mnt/d/aha-temp/platform` from PowerShell, or run the explicitly prefixed equivalents below. This setup uses the verified Canonical Ubuntu Base archive, Ubuntu packages, the checksummed Node release, PyPI, and npm. It can build without Docker Hub. The browser-test target uses the official digest-pinned Microsoft Playwright image; the direct browser CDN remains an observed network limitation. See the local identity guide for verified registry-cache import.
 
 | Runtime | Version and support |
 |---|---|
@@ -107,3 +109,5 @@ Exact resolved dependencies and integrity hashes are in `uv.lock` and `pnpm-lock
 - Keep a WSL terminal open during Windows-side browser checks if WSL otherwise stops the distribution between commands.
 - Changes to database credentials do not update a cluster that already exists in the volume. Reuse its original local credentials or choose a separate project and fresh volume for a new environment. The normal `down` command preserves data. Keep any volume deletion limited to an explicitly disposable test project.
 - CI uses the same scripts, with independently generated ephemeral values and a dedicated project. Its final step removes only that CI project's volumes.
+
+For the Linux DB-outage check, the local Compose API uses resolver options `timeout:1` and `attempts:1`. On the actual WSL host, missing DB names intermittently produced eight-second `EAI_AGAIN` waits, outside libpq's connection timeout and the unchanged frontend3.5s budget. The per-container setting bounds that delay; it changes neither host DNS, response contracts nor test expectations. The original Linux ready/down/recovered browser assertions passed afterward. Treat this as a local-development failure policy, not a production DNS recommendation.
